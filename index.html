@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="es-CL" data-type="service">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cénit · Sitios web, automatizaciones e IA para pymes en Chile</title>
+<meta name="description" content="Matías diseña y programa sitios web, tiendas, reservas, automatizaciones e IA aplicada para pymes en Chile. Precio fijo, acordado antes de empezar.">
+<meta name="page-type" content="service">
+<meta name="site-kind" content="other">
+<meta name="theme-color" content="#EEF1F4">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="Cénit · Tu negocio agenda, vende y responde mientras tú atiendes">
+<meta property="og:description" content="Sitios web, automatizaciones e IA para pymes en Chile, con precio fijo acordado antes de empezar.">
+<!-- Al publicar en el dominio definitivo: usar URL absoluta en og:image y agregar og:url y canonical -->
+<meta property="og:image" content="share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cénit: sitios web, automatizaciones e IA para pymes en Chile, junto a un telescopio de Paranal que dispara un láser">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0E13'/%3E%3Cpath d='M6 22h20' stroke='%23EEF1F4' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M8.5 22a7.5 7.5 0 0 1 15 0' fill='none' stroke='%23EEF1F4' stroke-width='2'/%3E%3Ccircle cx='16' cy='9' r='2.6' fill='%23FFB21E'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>document.documentElement.classList.add('js','m-enter')</script>
+<link rel="preload" href="fonts/red-hat-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/red-hat-text-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" imagesrcset="img/hero-laser-1400.webp 1400w, img/hero-laser.webp 2200w" imagesizes="100vw" media="(min-width: 760px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-laser-m.webp" media="(max-width: 759px)" fetchpriority="high">
+<style>
+/* Red Hat Display for titles and figures, Red Hat Text for everything else: one family drawn for screens, from the
+   type Red Hat commissioned for its own brand (SIL Open Font License 1.1), served with the page as variable fonts.
+   Display carries 300 to 900, Text 300 to 700; the page uses 400 to 700. */
+@font-face{font-family:"Red Hat Display";font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/red-hat-display-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Red Hat Text";font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/red-hat-text-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{
+  --ground:#EEF1F4; --surface:#FFFFFF; --ink:#0B0E13; --ink-2:#3B4451; --line:#CBD2DA; --line-2:#DDE2E8;
+  --night:#070A12; --night-2:#0E1422; --on-night:#E9EDF2; --on-night-2:#A9B3C1; --line-night:#26303F;
+  --twilight:#0F2A63; --on-twilight:#F2F5FA; --on-twilight-2:#C4D0E8;
+  --sodium:#FFB21E; --sodium-hover:#FFC046; --sodium-press:#F0A000;
+  --focus:var(--ink);
+  --gutter:max(clamp(16px,4.2vw,56px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)); --maxw:1280px; --gap:24px;
+  --nav-h:68px; --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+  --nav-b:calc(var(--nav-h) + var(--safe-t));
+  --r-s:8px; --r-m:12px; --r-l:20px; --r-xl:28px;
+  --sec-pad:clamp(72px,7.6vw,112px);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --font:"Red Hat Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-display:"Red Hat Display",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (max-width:759px){:root{--nav-h:60px;--nav-b:calc(var(--nav-h) + var(--safe-t));--gap:16px}}
+
+*,*::before,*::after{box-sizing:border-box}
+/* The nav and the footer already add the safe areas, so padding the root as well (the artifact viewer does)
+   pushed the hero a full status bar below the nav on phones. If a host keeps that padding anyway, the script
+   measures it into --root-pt and --root-pb and the hero and footer cancel it. */
+html:root{padding:0!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--nav-b) + 12px);scrollbar-color:#8E98A6 var(--ground);scrollbar-width:thin}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font);font-size:clamp(1rem,.97rem + .16vw,1.0938rem);line-height:1.6;font-weight:400;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-kerning:normal}
+::selection{background:var(--sodium);color:var(--ink)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration-thickness:1.5px;text-underline-offset:.2em}
+a:hover{text-decoration-color:var(--sodium)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+h1,h2,h3{margin:0;font-family:var(--font-display);font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+li,dd,dt{text-wrap:pretty}
+ul,ol,dl,dd{margin:0;padding:0}
+.wrap{width:min(100% - 2*var(--gutter),var(--maxw));margin-inline:auto}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.skip{position:fixed;left:12px;top:12px;z-index:100;transform:translateY(-160%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:var(--r-m);font-weight:600;text-decoration:none;transition:transform .2s var(--ease)}
+.skip:focus{transform:none;outline:3px solid var(--ink);outline-offset:3px}
+
+/* type */
+.h1{font-size:clamp(min(2.3rem,9.3vw),.9rem + 3.9vw,4.25rem);line-height:1.04;font-weight:600;letter-spacing:-.022em}
+.h2{font-size:clamp(2rem,1.25rem + 2.2vw,3.35rem);line-height:1.08;font-weight:600;letter-spacing:-.018em}
+.h3{font-size:clamp(1.25rem,1.1rem + .45vw,1.5rem);line-height:1.2;font-weight:650;letter-spacing:-.012em}
+.lead{font-size:clamp(1.125rem,1.03rem + .42vw,1.375rem);line-height:1.5;font-weight:430;color:var(--ink-2);max-width:36em}
+
+/* buttons */
+.btn{--b-bg:var(--sodium);--b-fg:var(--ink);--b-bd:transparent;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:var(--r-m);border:1.5px solid var(--b-bd);background:var(--b-bg);color:var(--b-fg);font:inherit;font-size:1.0313rem;font-weight:640;letter-spacing:-.005em;line-height:1.1;white-space:nowrap;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),background-color .2s var(--ease),box-shadow .25s var(--ease),border-color .2s var(--ease);-webkit-tap-highlight-color:transparent}
+.btn svg{width:18px;height:18px;flex:none;transition:transform .25s var(--ease)}
+.btn:hover{transform:translateY(-1px);background:var(--sodium-hover);box-shadow:0 10px 22px -12px rgba(11,14,19,.55)}
+.btn:hover svg.arrow{transform:translateX(2px)}
+.btn .wa{width:20px;height:20px}
+.btn:active{transform:translateY(1px);background:var(--sodium-press);box-shadow:none;transition-duration:.06s}
+.btn--line{--b-bg:transparent;--b-fg:var(--ink);--b-bd:var(--ink)}
+.btn--line:hover{background:rgba(11,14,19,.06);box-shadow:none}
+.btn--line:active{background:rgba(11,14,19,.12)}
+.on-dark .btn--line{--b-fg:var(--on-night);--b-bd:rgba(233,237,242,.8)}
+.on-dark .btn--line:hover{background:rgba(233,237,242,.1)}
+.on-dark{--focus:var(--sodium)}
+
+/* text link with arrow */
+
+/* ======= NAV ======= */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--nav-b);padding-top:var(--safe-t);background:var(--ground);border-bottom:1px solid transparent;transition:border-color .3s var(--ease)}
+.nav.is-scrolled{border-bottom-color:var(--line)}
+.nav__in{height:100%;display:flex;align-items:center;gap:28px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-display);font-size:1.375rem;font-weight:750;letter-spacing:-.02em;min-height:44px}
+.brand svg{width:30px;height:30px;flex:none}
+.nav__links{display:flex;gap:4px;margin-left:auto;list-style:none}
+.nav__links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--r-s);text-decoration:none;font-weight:540;color:var(--ink-2);transition:color .2s,background-color .2s}
+.nav__links a:hover{color:var(--ink);background:rgba(11,14,19,.05)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:.98rem}
+.nav__menu-btn{display:none;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 12px;border:1.5px solid var(--ink);border-radius:var(--r-m);background:transparent;color:var(--ink);font:inherit;font-weight:620;font-size:.98rem;cursor:pointer}
+.nav__menu-btn svg{width:18px;height:18px}
+.menu{position:fixed;inset:var(--nav-b) 0 0 0;z-index:49;background:var(--ground);padding:28px var(--gutter) calc(40px + var(--safe-b));display:flex;flex-direction:column;gap:8px;overflow:auto}
+.menu[hidden]{display:none}
+.menu a:not(.btn){display:flex;align-items:center;min-height:60px;border-bottom:1px solid var(--line);font-family:var(--font-display);font-size:1.75rem;font-weight:600;letter-spacing:-.02em;text-decoration:none}
+.menu .btn{margin-top:20px}
+@media (max-width:959px){
+  .nav__links{display:none}
+  .nav__menu-btn{display:inline-flex}
+  .nav__in{gap:10px}
+  .nav .nav__cta{margin-left:auto}
+}
+@media (max-width:420px){ .nav .nav__cta{padding:0 14px} .brand{font-size:1.25rem} }
+@media (max-width:374px){
+  .nav .nav__cta{width:44px;padding:0}
+  .nav__cta-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .nav__menu-btn{padding:0 10px}
+}
+html.menu-open{overflow:hidden}
+
+/* ======= HERO ======= */
+.hero{position:relative;background:var(--ground);margin-top:calc(-1 * var(--root-pt,0px))}
+.hero__copy{position:relative;z-index:2;min-height:100svh;padding-top:calc(var(--nav-b) + clamp(16px,3vh,36px));padding-bottom:clamp(16px,3vh,32px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.hero__text{grid-column:1 / span 7;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,2.6vh,28px);padding-right:clamp(8px,2vw,40px)}
+.hero__text .lead{max-width:30em}
+.hero__actions{display:flex;flex-wrap:wrap;gap:12px}
+.fact{display:flex;align-items:center;gap:10px;font-weight:560;color:var(--ink)}
+.fact svg{width:20px;height:20px;flex:none}
+.hero__slot{grid-column:10 / span 3;position:relative;min-height:420px}
+.aperture{position:absolute;inset:0;overflow:hidden;border-radius:var(--r-l);background:var(--night)}
+.aperture img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+@media (min-width:760px){.aperture{border-radius:0}}
+/* cinematic mode: copy scrolls away, the photo window takes the screen */
+.hero.is-cinematic{height:240svh}
+.hero.is-cinematic .hero__copy{position:absolute;inset:0 0 auto 0;height:100svh;min-height:0}
+.hero__stage{position:sticky;top:0;height:100svh;overflow:hidden;z-index:1}
+.hero.is-cinematic .aperture{inset:auto;left:0;top:0;width:0;height:0;background:none}
+.hero.is-cinematic .aperture img{position:absolute;left:0;top:0;width:auto;height:auto;max-width:none;object-fit:fill;transform-origin:0 0;will-change:transform}
+.hero.is-cinematic .hero__slot{min-height:0}
+@media (max-width:759px){
+  .hero.is-cinematic{height:200svh}
+  .hero__copy{display:flex;flex-direction:column;gap:22px}
+  .hero__text{gap:16px;padding-right:0;justify-content:flex-start}
+  .hero__actions .btn{flex:1 1 100%}
+  .hero__slot{flex:1 1 auto;min-height:max(240px,30svh)}
+}
+@media (min-width:760px) and (max-width:1199px){
+  .hero__text{grid-column:1 / span 8}
+  .hero__slot{grid-column:9 / span 4;min-height:380px}
+}
+
+/* entrance */
+@media (prefers-reduced-motion:no-preference){
+  .m-enter .hero [data-enter-item]{animation:enter .9s var(--ease) both;animation-delay:calc(var(--i,0) * 90ms + 120ms)}
+}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ======= SECTIONS ======= */
+main > section{position:relative}
+.sec{padding-block:var(--sec-pad)}
+.sec--surface{background:var(--surface)}
+.sec__head{display:grid;gap:18px;max-width:46rem;margin-bottom:clamp(40px,5vw,72px)}
+
+/* ======= WORK ======= */
+.work__feature{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.proj{display:flex;flex-direction:column;gap:14px}
+.proj__link{display:flex;flex-direction:column;gap:18px;text-decoration:none;border-radius:var(--r-l);transition:transform .3s var(--ease)}
+.proj__link:hover{transform:translateY(-2px)}
+.proj__link:hover .shot img{transform:scale(1.025)}
+.proj__title{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.proj__title svg{width:20px;height:20px;flex:none;color:var(--ink-2);transition:transform .25s var(--ease),color .2s}
+.proj__link:hover .proj__title svg{transform:translate(2px,-2px);color:var(--ink)}
+.proj p{color:var(--ink-2);max-width:34em}
+.tag{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:.9063rem;font-weight:580;color:var(--ink-2)}
+.tag b{white-space:nowrap;font-weight:620;color:var(--ink);padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--ground)}
+
+.phone{position:relative;border-radius:44px;padding:9px;background:#0B0E13;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 34px 60px -32px rgba(11,14,19,.55),0 12px 24px -14px rgba(11,14,19,.35);max-width:300px;margin-inline:auto;width:100%}
+.shot{overflow:hidden;background:#fff}
+.phone .shot{border-radius:36px;aspect-ratio:390 / 844}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .6s var(--ease)}
+.shot picture{display:block;width:100%;height:100%}
+
+.work__more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,56px) var(--gap);margin-top:clamp(72px,8vw,120px)}
+.browser{border-radius:14px;border:1px solid var(--line);background:#fff;overflow:hidden;box-shadow:0 24px 48px -32px rgba(11,14,19,.4)}
+.browser__bar{display:flex;align-items:center;gap:10px;height:34px;padding:0 12px;border-bottom:1px solid var(--line-2);background:#F6F7F9}
+.browser__bar i{width:9px;height:9px;border-radius:50%;background:#D3D8DF}
+.browser__bar span{margin-left:6px;flex:1;max-width:60%;height:22px;border-radius:7px;background:#EBEEF2;display:flex;align-items:center;padding:0 10px;font-size:.78rem;font-weight:500;color:#56606D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-style:normal}
+.browser .shot{aspect-ratio:16 / 10}
+.swipe-hint{display:none}
+/* cards in a row share their rows: titles, texts and tags line up whatever each one wraps to */
+@media (min-width:760px){ .work__feature .proj,.work__more .proj{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:14px;align-content:start} }
+@media (max-width:959px){
+  .work__more{grid-template-columns:1fr}
+}
+@media (max-width:759px){
+  /* phones become a swipeable row; the next one peeks in */
+  .work__feature{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--gutter));padding:6px var(--gutter) 18px;scroll-padding-inline:var(--gutter);scrollbar-width:none}
+  .work__feature::-webkit-scrollbar{display:none}
+  .work__feature .proj{flex:0 0 min(76%,290px);scroll-snap-align:start}
+  .work__feature .phone{max-width:236px;margin-inline:0}
+  .swipe-hint{display:flex;align-items:center;gap:8px;margin:0 0 14px;color:var(--ink-2);font-size:.9375rem;font-weight:540}
+  .swipe-hint svg{width:18px;height:18px}
+  /* other projects: full-width frames showing the phone version of each screen, legible at this size */
+  .work__more{gap:40px;margin-top:48px}
+  .work__more .proj__link{gap:14px}
+  .work__more .browser{border-radius:14px;box-shadow:none}
+  .work__more .browser__bar{display:none}
+  .work__more .browser .shot{aspect-ratio:4 / 3}
+}
+
+/* ======= SERVICES ======= */
+.specs{display:grid}
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);padding-block:clamp(28px,3.4vw,48px);border-bottom:1px solid var(--line)}
+.spec__photo{position:relative;overflow:hidden;border-radius:var(--r-l);aspect-ratio:3 / 2;background:var(--night)}
+.spec__photo img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.spec:hover .spec__photo img{transform:scale(1.025)}
+.spec__body{display:flex;flex-direction:column;gap:14px;align-self:center}
+.spec__body p{color:var(--ink-2)}
+.spec__list{list-style:none;display:grid;gap:0;align-self:center}
+.spec__list li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line-2);font-weight:480}
+.spec__list li:last-child{border-bottom:0}
+.spec__list li::before{content:"";flex:none;width:14px;height:1.5px;margin-top:.8em;background:var(--ink)}
+@media (max-width:959px){
+  .spec{grid-template-columns:1fr;gap:20px}
+  .spec__photo{aspect-ratio:16 / 10}
+}
+@media (max-width:759px){ .spec__photo{aspect-ratio:2 / 1} .spec{gap:16px} }
+.specs__note{margin-top:28px;color:var(--ink-2)}
+
+/* ======= AUTOMATION BAND ======= */
+.band{background:var(--twilight);color:var(--on-twilight)}
+.band .lead,.band p{color:var(--on-twilight-2)}
+.band{--focus:var(--sodium)}
+.band__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:40px;align-items:start}
+.band__text{grid-column:1 / span 6}
+.band__photo{grid-column:8 / span 5}
+.band__text{display:grid;gap:22px}
+.band__text .h2{color:var(--on-twilight)}
+.band__photo{width:100%;border-radius:var(--r-l);overflow:hidden;aspect-ratio:2 / 3;max-height:84svh;background:var(--night)}
+.band__photo img{width:100%;height:100%;object-fit:cover;object-position:55% 50%}
+.loop{list-style:none;display:grid;gap:0;margin-top:10px;position:relative;counter-reset:l}
+.loop li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:center;padding:12px 0}
+.loop li::after{content:"";position:absolute;left:21px;top:56px;bottom:-12px;width:2px;background:var(--sodium);opacity:.85}
+.loop li:last-child::after{display:none}
+.loop .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#fff;position:relative;z-index:1}
+.loop .ico svg{width:24px;height:24px}
+.loop strong{display:block;color:var(--on-twilight);font-weight:620;}
+.loop span{display:block;color:var(--on-twilight-2);font-size:.97rem;line-height:1.45}
+.loop__again{display:flex;align-items:center;gap:10px;margin-top:6px;color:var(--on-twilight);font-weight:560;}
+.loop__again svg{width:20px;height:20px;color:var(--on-twilight-2)}
+@media (max-width:959px){
+  .band__grid{grid-template-columns:1fr}
+  .band__text,.band__photo{grid-column:auto}
+  .band__photo{aspect-ratio:4 / 3;max-height:none;order:-1}
+}
+
+/* ======= METHOD ======= */
+.metodo{background:var(--night);color:var(--on-night)}
+.metodo .h2{color:var(--on-night)}
+.metodo__view{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);width:min(100% - 2*var(--gutter),var(--maxw));margin:0 auto 40px}
+.metodo__view .zoom{width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:var(--r-l)}
+.metodo__view .reticle,.metodo__view .readout,.metodo__view .zoom-soft{display:none}
+.metodo__panel{display:grid;gap:28px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.step{display:grid;gap:10px;align-content:start}
+.step h3{color:var(--on-night);display:flex;align-items:baseline;gap:12px}
+.step__n{flex:none;color:var(--on-night-2);font-weight:600;font-size:.9em;font-variant-numeric:tabular-nums}
+.step p{color:var(--on-night-2)}
+.steps__track{display:none}
+@media (max-width:959px){ .metodo__view{grid-template-columns:1fr} .steps{grid-template-columns:1fr;gap:32px} }
+
+.metodo.is-cinematic{height:430svh;padding:0}
+.metodo.is-cinematic .metodo__stage{position:sticky;top:var(--nav-b);height:calc(100svh - var(--nav-b));overflow:hidden}
+.metodo.is-cinematic .metodo__view{position:absolute;inset:0;display:block;width:auto;margin:0}
+.metodo.is-cinematic .zoom{position:absolute;left:0;top:0;width:auto;max-width:none;height:auto;aspect-ratio:auto;border-radius:0;transform-origin:0 0;will-change:transform,opacity;opacity:0}
+.metodo.is-cinematic .zoom.z1{opacity:1}
+.metodo.is-cinematic .zoom-soft{display:block;position:absolute;left:0;top:0;width:auto;max-width:none;height:auto;transform-origin:0 0;will-change:transform,opacity;opacity:0;pointer-events:none}
+.metodo.is-cinematic .reticle{display:block;position:absolute;left:0;top:0;width:132px;height:132px;margin:-66px 0 0 -66px;color:#fff;opacity:.9;pointer-events:none;will-change:transform}
+.metodo.is-cinematic .reticle.is-locked{color:var(--sodium)}
+.metodo.is-cinematic .readout{display:flex;position:absolute;right:max(var(--gutter),(100% - var(--maxw)) / 2);top:20px;align-items:baseline;gap:10px;padding:10px 14px;border-radius:var(--r-m);background:rgba(7,10,18,.78);color:var(--on-night);font-variant-numeric:tabular-nums;font-weight:600}
+.readout b{font-family:var(--font-display);font-size:1.6rem;font-weight:600;letter-spacing:0;min-width:4.6ch;text-align:right}
+.readout span{color:var(--on-night-2);font-size:.9rem}
+.metodo.is-cinematic .metodo__panel{position:absolute;left:max(var(--gutter),(100% - var(--maxw)) / 2);bottom:clamp(20px,5vh,56px);width:min(500px,calc(100% - 2*var(--gutter)));padding:clamp(22px,2.4vw,32px);border-radius:var(--r-xl);background:var(--night-2);border:1px solid var(--line-night);gap:20px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.metodo__head{display:grid;gap:10px}
+.metodo__sub{color:var(--on-night-2);max-width:34em}
+.metodo.is-cinematic .steps{grid-template-columns:1fr;display:grid}
+.metodo.is-cinematic .step{grid-area:1 / 1;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility 0s linear .45s}
+.metodo.is-cinematic .step.is-active{opacity:1;visibility:visible;transition:opacity .45s var(--ease),visibility 0s}
+.metodo.is-cinematic.is-sync .step.is-active,.metodo.is-cinematic.is-sync .step{transition:none}
+.metodo.is-cinematic .steps__track{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.steps__track i{height:3px;border-radius:2px;background:var(--line-night);overflow:hidden;position:relative}
+.steps__track i b{position:absolute;inset:0;background:var(--on-night);transform-origin:0 50%;transform:scaleX(0)}
+@media (max-width:759px){
+  .metodo.is-cinematic{height:360svh}
+  .metodo.is-cinematic .metodo__panel{left:0;right:0;width:auto;bottom:0;padding:20px var(--gutter) calc(20px + var(--safe-b));border-width:1px 0 0;border-radius:var(--r-l) var(--r-l) 0 0;gap:14px}
+  .metodo.is-cinematic .readout{top:12px;right:12px;padding:8px 12px}
+  .readout b{font-size:1.25rem}
+  .metodo.is-cinematic .reticle{width:96px;height:96px;margin:-48px 0 0 -48px}
+}
+
+/* ======= ABOUT ======= */
+.about{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:40px;align-items:start}
+.about__text{grid-column:1 / span 6}
+.about__photo{grid-column:8 / span 5}
+.about__text{display:grid;gap:22px}
+.about__text > p{max-width:36em;color:var(--ink-2)}
+.about__text > p.lead{color:var(--ink)}
+.facts{display:grid;gap:0;border-top:1px solid var(--ink);margin-top:8px}
+.facts div{display:grid;grid-template-columns:minmax(0,11rem) 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-weight:600;}
+.facts dd{color:var(--ink-2)}
+.tools{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.tools li{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line-2);font-weight:560;font-size:.95rem;}
+.tools svg{width:18px;height:18px}
+.about__photo{border-radius:var(--r-l);overflow:hidden;aspect-ratio:4 / 5;background:var(--night)}
+.about__photo img{width:100%;height:100%;object-fit:cover;object-position:80% 60%}
+@media (max-width:959px){ .about{grid-template-columns:1fr} .about__text,.about__photo{grid-column:auto} .about__photo{aspect-ratio:16 / 11} .facts div{grid-template-columns:1fr;gap:4px} }
+
+/* ======= CLOSE ======= */
+.cierre{position:relative;min-height:100svh;display:grid;align-items:center;padding-block:calc(var(--nav-b) + 40px) 64px;overflow:hidden;background:var(--twilight)}
+.cierre__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 55%}
+.cierre .wrap{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.cierre__panel{grid-column:7 / span 6;display:grid;gap:22px;padding:clamp(26px,3.2vw,48px);border-radius:var(--r-xl);background:var(--surface);box-shadow:0 40px 80px -40px rgba(7,10,18,.6)}
+.cierre__panel p{color:var(--ink-2)}
+.cierre__panel .hero__actions .btn{flex:1 1 auto}
+.ig-note{display:flex;gap:10px;align-items:flex-start;font-size:.9688rem;line-height:1.5}
+.ig-note svg{width:20px;height:20px;flex:none;margin-top:1px}
+.next{list-style:none;display:grid;gap:0;counter-reset:n;border-top:1px solid var(--line)}
+.next li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-2);color:var(--ink)}
+.next li::before{content:counter(n);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ground);font-family:var(--font-display);font-weight:600;font-size:.95rem;font-variant-numeric:tabular-nums}
+@media (max-width:959px){
+  .cierre{align-items:end;padding-block:40vh 16px}
+  .cierre__bg{object-position:38% 30%}
+  .cierre .wrap{display:block}
+  .cierre__panel{padding:24px}
+}
+
+/* ======= FOOTER ======= */
+.foot{background:var(--night);color:var(--on-night);padding-block:64px calc(40px + var(--safe-b));margin-bottom:calc(-1 * var(--root-pb,0px));--focus:var(--sodium)}
+.foot__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:40px;padding-bottom:40px;border-bottom:1px solid var(--line-night)}
+.foot__grid > :nth-child(1){grid-column:1 / span 6}
+.foot__grid > :nth-child(2){grid-column:8 / span 2}
+.foot__grid > :nth-child(3){grid-column:10 / span 3}
+@media (max-width:959px){ .foot__grid > :nth-child(1){grid-column:1 / -1} .foot__grid > :nth-child(2){grid-column:1 / span 6} .foot__grid > :nth-child(3){grid-column:7 / span 6} }
+.foot .brand{color:var(--on-night)}
+.foot p{color:var(--on-night-2);margin-top:14px;max-width:26em}
+.foot .foot__title{margin:0 0 12px;font-family:var(--font);font-size:.95rem;line-height:1.4;font-weight:640;letter-spacing:0;color:var(--on-night)}
+.foot ul{list-style:none;display:grid;gap:2px}
+.foot ul a{display:inline-flex;align-items:center;min-height:44px;color:var(--on-night-2);text-decoration:none}
+.foot ul a:hover{color:var(--on-night);text-decoration:underline;text-decoration-color:var(--sodium)}
+.foot__legal{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:28px;align-items:start;padding-top:16px;font-size:.875rem;line-height:1.6}
+.foot .foot__legal p{margin:0;max-width:none;color:var(--on-night-2)}
+.foot .foot__legal > p{min-height:44px;display:flex;align-items:center}
+.credits summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;list-style:none;color:var(--on-night-2)}
+.credits summary::-webkit-details-marker{display:none}
+.credits summary svg{width:16px;height:16px;flex:none;transition:transform .2s var(--ease)}
+.credits[open] summary svg{transform:rotate(180deg)}
+.credits summary:hover{color:var(--on-night);text-decoration:underline;text-decoration-color:var(--sodium);text-underline-offset:3px}
+.foot .credits p{max-width:76ch;padding-bottom:8px}
+.credits a{color:var(--on-night)}
+@media (max-width:759px){ .foot__grid{grid-template-columns:1fr} .foot__grid > :nth-child(n){grid-column:auto} .foot__legal{grid-template-columns:1fr} .foot .foot__legal > p{min-height:0;padding-top:12px} }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav__in">
+    <a class="brand" href="#top" aria-label="Cénit, inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0B0E13"/><path d="M6 22h20" stroke="#EEF1F4" stroke-width="2" stroke-linecap="round"/><path d="M8.5 22a7.5 7.5 0 0 1 15 0" fill="none" stroke="#EEF1F4" stroke-width="2"/><circle cx="16" cy="9" r="2.6" fill="#FFB21E"/></svg>
+      <span>Cénit</span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="#trabajos">Trabajos</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#metodo">Cómo trabajo</a></li>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+    </ul>
+    <!-- WhatsApp: reemplazar 569XXXXXXXX por el número real en todos los enlaces wa.me -->
+    <a class="btn nav__cta" href="https://wa.me/569XXXXXXXX?text=Hola%20Mat%C3%ADas%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20contarte%20sobre%20mi%20negocio." target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="nav__cta-txt">Escríbeme</span><span class="sr-only"> por WhatsApp</span></a>
+    <button class="nav__menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span>Menú</span>
+    </button>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Menú principal" hidden>
+  <a href="#trabajos">Trabajos</a>
+  <a href="#servicios">Servicios</a>
+  <a href="#metodo">Cómo trabajo</a>
+  <a href="#sobre-mi">Sobre mí</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+
+<main id="contenido">
+  <!-- Hero -->
+  <section class="hero" id="inicio" data-enter>
+    <div class="wrap hero__copy">
+      <div class="hero__text">
+        <h1 class="h1" data-enter-item style="--i:0">Tu negocio agenda, vende y responde mientras tú atiendes</h1>
+        <p class="lead" data-enter-item style="--i:1">Sitios web, automatizaciones e IA para pymes en Chile: reservas que se agendan solas, pedidos que llegan ordenados y mensajes que se responden a tiempo.</p>
+        <div class="hero__actions" data-enter-item style="--i:2">
+          <a class="btn" href="https://wa.me/569XXXXXXXX?text=Hola%20Mat%C3%ADas%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20contarte%20sobre%20mi%20negocio." target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Escríbeme por WhatsApp</a>
+          <a class="btn btn--line" href="#trabajos">Ver trabajos</a>
+        </div>
+        <p class="fact" data-enter-item style="--i:3"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0B0E13"/><path d="m5.8 10.3 2.8 2.8 5.6-5.8" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Precio fijo, acordado antes de empezar</p>
+      </div>
+      <div class="hero__slot">
+        <div class="aperture">
+          <picture>
+            <source media="(max-width: 759px)" srcset="img/hero-laser-m.webp" width="1170" height="1759">
+            <img src="img/hero-laser-1400.webp" srcset="img/hero-laser-1400.webp 1400w, img/hero-laser.webp 2200w" sizes="(max-width: 759px) 100vw, 100vw" width="2200" height="1997" fetchpriority="high" decoding="async" alt="Telescopio del Observatorio Paranal disparando un rayo láser amarillo hacia el centro de la Vía Láctea">
+          </picture>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trabajos -->
+  <section class="sec sec--surface" id="trabajos">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 class="h2">Proyectos en línea que puedes abrir hoy</h2>
+        <p class="lead">Cinco proyectos, todos funcionando. La tarjeta de sellos del café es una demo completa, lista para adaptar a tu negocio.</p>
+      </div>
+
+      <p class="swipe-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Desliza para ver los tres</p>
+      <div class="work__feature">
+        <article class="proj">
+          <a class="proj__link" href="https://nodo-domotica.vercel.app" target="_blank" rel="noopener">
+            <div class="phone"><div class="shot"><img src="img/cap-nodo-domotica-m.webp" width="640" height="1385" loading="lazy" decoding="async" alt="Sitio de Nodo, instalación de cámaras, alarmas y luces, con cotización por WhatsApp"></div></div>
+            <h3 class="h3 proj__title">Nodo Domótica <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></h3>
+          </a>
+          <p>Mi emprendimiento de cámaras, alarmas, luces y portones: una casa en 3D muestra cada escena y la cotización llega por WhatsApp.</p>
+          <p class="tag"><b>Proyecto propio</b> Sitio comercial</p>
+        </article>
+        <article class="proj">
+          <a class="proj__link" href="https://agenda-salud-kappa.vercel.app" target="_blank" rel="noopener">
+            <div class="phone"><div class="shot"><img src="img/cap-agenda-salud-m.webp" width="640" height="1385" loading="lazy" decoding="async" alt="Portada de Agenda Salud en el celular: Toma hora con tu profesional de salud, con un buscador por comuna y especialidades"></div></div>
+            <h3 class="h3 proj__title">Agenda Salud <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></h3>
+          </a>
+          <p>Matronas, psicólogas y otros profesionales publican sus horas, y el paciente reserva por comuna y especialidad. Incluye agenda del día y fichas.</p>
+          <p class="tag"><b>MVP</b> Next.js y Supabase</p>
+        </article>
+        <article class="proj">
+          <a class="proj__link" href="https://museo-magallanes-3d.vercel.app" target="_blank" rel="noopener">
+            <div class="phone"><div class="shot"><img src="img/cap-museo-m.webp" width="640" height="1385" loading="lazy" decoding="async" alt="Colección digital 3D del Museo Regional de Magallanes en el celular: buscador de piezas y la escultura Niña pastora"></div></div>
+            <h3 class="h3 proj__title">Colección digital 3D <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></h3>
+          </a>
+          <p>Para el Museo Regional de Magallanes: cada pieza se ve en 3D junto a su ficha oficial, y el equipo del museo la publica desde un panel, sin programar.</p>
+          <p class="tag"><b>Proyecto con cliente</b> En equipo: dirigí y programé</p>
+        </article>
+      </div>
+
+      <div class="work__more">
+        <article class="proj">
+          <a class="proj__link" href="https://sellos-cafe-demo.vercel.app" target="_blank" rel="noopener">
+            <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>sellos-cafe-demo.vercel.app</span></div><div class="shot"><picture><source media="(max-width:759px)" srcset="img/cap-cafe-m.webp" width="780" height="585"><img src="img/cap-cafe-d.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Tarjeta de sellos de ejemplo de la Tostaduría Quillay, con 7 de 10 sellos marcados"></picture></div></div>
+            <h3 class="h3 proj__title">Tarjeta de sellos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></h3>
+          </a>
+          <p>Para una cafetería: el cliente junta 10 sellos y el café 11 va por la casa. Se registra con su WhatsApp, sin descargar apps, y el barista marca cada sello desde el panel del local.</p>
+          <p class="tag"><b>Demo</b> Fidelización de clientes</p>
+        </article>
+        <article class="proj">
+          <a class="proj__link" href="https://maracenam.github.io/demo-hta.html" target="_blank" rel="noopener">
+            <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>maracenam.github.io/demo-hta.html</span></div><div class="shot"><picture><source media="(max-width:759px)" srcset="img/cap-hta-m43.webp" width="780" height="585"><img src="img/cap-hta-d.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Predictor de hipertensión: ocho preguntas y el resultado, posible riesgo, le conviene medirse la presión"></picture></div></div>
+            <h3 class="h3 proj__title">Predictor de hipertensión con IA <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></h3>
+          </a>
+          <p>Un modelo de machine learning entrenado con la Encuesta Nacional de Salud y validado con 13.700 pacientes reales. Con 8 preguntas estima el riesgo. La misma técnica sirve para anticipar qué clientes podrían faltar.</p>
+          <p class="tag"><b>Proyecto académico</b> Modelo de IA con datos de salud</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section class="sec" id="servicios">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 class="h2">Qué puedo construir para tu negocio</h2>
+        <p class="lead">Tres tipos de trabajo, siempre con un precio fijo que acordamos antes de empezar.</p>
+      </div>
+      <div class="specs">
+        <article class="spec">
+          <div class="spec__photo"><img src="img/srv-web.webp" width="1200" height="798" loading="lazy" decoding="async" alt="Interior de un telescopio del Observatorio Paranal, con su estructura azul y espejos"></div>
+          <div class="spec__body">
+            <h3 class="h3">Sitios y tiendas</h3>
+            <p>Tu negocio en internet, listo para recibir clientes desde el celular y fácil de actualizar.</p>
+          </div>
+          <ul class="spec__list">
+            <li>Página de servicios con botón a WhatsApp</li>
+            <li>Catálogo o tienda con pedidos</li>
+            <li>Reservas y agenda en línea</li>
+            <li>Tarjeta de sellos y gift cards</li>
+          </ul>
+        </article>
+        <article class="spec">
+          <div class="spec__photo"><img src="img/srv-auto.webp" width="1200" height="807" loading="lazy" decoding="async" alt="Estrellas dibujando círculos sobre las antenas de ALMA en una larga exposición"></div>
+          <div class="spec__body">
+            <h3 class="h3">Automatizaciones</h3>
+            <p>Lo que hoy haces a mano, funcionando solo y a la hora correcta.</p>
+          </div>
+          <ul class="spec__list">
+            <li>Recordatorio de hora por WhatsApp o correo</li>
+            <li>Reservas que llegan directo a tu calendario</li>
+            <li>Ventas que se anotan solas en una planilla</li>
+            <li>Aviso cuando un producto se está agotando</li>
+          </ul>
+        </article>
+        <article class="spec">
+          <div class="spec__photo"><img src="img/srv-ia.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Antenas de ALMA iluminadas bajo la Vía Láctea en el llano de Chajnantor"></div>
+          <div class="spec__body">
+            <h3 class="h3">IA en tus procesos</h3>
+            <p>Inteligencia artificial donde de verdad ahorra horas, con una persona revisando lo importante.</p>
+          </div>
+          <ul class="spec__list">
+            <li>Respuestas a las preguntas frecuentes de tus clientes</li>
+            <li>Pedidos y mensajes ordenados por tipo y urgencia</li>
+            <li>Resumen semanal de ventas y reservas</li>
+            <li>Boletas y facturas pasadas a una planilla</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Automatización: medir y corregir -->
+  <section class="sec band on-dark" id="automatizacion">
+    <div class="wrap band__grid">
+      <div class="band__text">
+        <h2 class="h2">Una agenda que se ordena sola</h2>
+        <p class="lead">Un ejemplo de automatización para un negocio que trabaja con horas: de la reserva al resumen semanal, sin pasos a mano.</p>
+        <p>Se conecta con las herramientas que ya usas, como Instagram, WhatsApp, Google Calendar y Sheets. Tú solo intervienes cuando algo necesita tu atención.</p>
+        <ol class="loop">
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#E4405F" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><div><strong>Un cliente reserva su hora</strong><span>Desde tu Instagram, tu web o WhatsApp.</span></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M18.316 5.684H24v12.632h-5.684V5.684zM5.684 24h12.632v-5.684H5.684V24zM18.316 5.684V0H1.895A1.894 1.894 0 0 0 0 1.895v16.421h5.684V5.684h12.632zm-7.207 6.25v-.065c.272-.144.5-.349.687-.617s.279-.595.279-.982c0-.379-.099-.72-.3-1.025a2.05 2.05 0 0 0-.832-.714 2.703 2.703 0 0 0-1.197-.257c-.6 0-1.094.156-1.481.467-.386.311-.65.671-.793 1.078l1.085.452c.086-.249.224-.461.413-.633.189-.172.445-.257.767-.257.33 0 .602.088.816.264a.86.86 0 0 1 .322.703c0 .33-.12.589-.36.778-.24.19-.535.284-.886.284h-.567v1.085h.633c.407 0 .748.109 1.02.327.272.218.407.499.407.843 0 .336-.129.614-.387.832s-.565.327-.924.327c-.351 0-.651-.103-.897-.311-.248-.208-.422-.502-.521-.881l-1.096.452c.178.616.505 1.082.977 1.401.472.319.984.478 1.538.477a2.84 2.84 0 0 0 1.293-.291c.382-.193.684-.458.902-.794.218-.336.327-.72.327-1.149 0-.429-.115-.797-.344-1.105a2.067 2.067 0 0 0-.881-.689zm2.093-1.931l.602.913L15 10.045v5.744h1.187V8.446h-.827l-2.158 1.557zM22.105 0h-3.289v5.184H24V1.895A1.894 1.894 0 0 0 22.105 0zm-3.289 23.5l4.684-4.684h-4.684V23.5zM0 22.105C0 23.152.848 24 1.895 24h3.289v-5.184H0v3.289z"/></svg></span><div><strong>Queda anotada en tu calendario</strong><span>Sin copiarla a mano ni cruzar horas.</span></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><div><strong>Un día antes le llega un recordatorio</strong><span>Si cancela, la hora vuelve a quedar libre.</span></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6l-6-6zm1.363 10.636h-3.41v1.91h3.41v-1.91zm0 3.273h-3.41v1.91h3.41v-1.91zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5h6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z"/></svg></span><div><strong>El domingo recibes tu resumen</strong><span>Horas atendidas, cancelaciones y espacios libres.</span></div></li>
+        </ol>
+        <p class="loop__again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg>Y vuelve a empezar con la próxima reserva.</p>
+      </div>
+      <div class="band__photo"><img src="img/ao-laser.webp" width="1200" height="1783" loading="lazy" decoding="async" alt="Rayo láser amarillo saliendo del telescopio Yepun hacia el cielo, con las Nubes de Magallanes"></div>
+    </div>
+  </section>
+
+  <!-- Método -->
+  <section class="sec metodo on-dark" id="metodo">
+    <div class="metodo__stage">
+      <div class="metodo__view">
+        <img class="zoom z1" src="img/zoom-1.webp" width="2800" height="1400" loading="lazy" decoding="async" data-tx=".50" data-ty=".50" alt="La Vía Láctea completa de un horizonte a otro">
+        <img class="zoom-soft" src="img/zoom-1-soft.webp" width="960" height="480" loading="lazy" decoding="async" alt="">
+        <img class="zoom z2" src="img/zoom-2.webp" width="2600" height="1489" loading="lazy" decoding="async" data-tx=".132" data-ty=".327" alt="Región central de la galaxia con nubes de polvo y nebulosas">
+        <img class="zoom-soft" src="img/zoom-2-soft.webp" width="960" height="550" loading="lazy" decoding="async" alt="">
+        <img class="zoom z3" src="img/zoom-3.webp" width="2400" height="1607" loading="lazy" decoding="async" data-tx=".52" data-ty=".6" alt="La nebulosa de la Laguna en detalle">
+        <img class="zoom-soft" src="img/zoom-3-soft.webp" width="960" height="643" loading="lazy" decoding="async" alt="">
+        <svg class="reticle" viewBox="0 0 132 132" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="66" cy="66" r="44" stroke-width="1.5"/><path d="M66 6v30M66 96v30M6 66h30M96 66h30" stroke-width="1.5"/><path d="M66 58v16M58 66h16" stroke-width="1"/></svg>
+        <p class="readout" aria-hidden="true"><span>Aumento</span><b>×1</b></p>
+      </div>
+      <div class="wrap metodo__panel">
+        <div class="metodo__head">
+          <h2 class="h2">Cómo trabajo</h2>
+          <p class="metodo__sub">De lo general al detalle, como quien cambia de ocular en un telescopio.</p>
+        </div>
+        <ol class="steps">
+          <li class="step is-active">
+            <h3 class="h3"><span class="step__n" aria-hidden="true">1</span>Mirada completa</h3>
+            <p>Conversamos sobre tu negocio: cómo llegan tus clientes, cómo agendas y qué haces a mano. Antes de proponer nada, miro el panorama completo.</p>
+          </li>
+          <li class="step">
+            <h3 class="h3"><span class="step__n" aria-hidden="true">2</span>Punto de impacto</h3>
+            <p>Elijo el problema que más tiempo o ventas te está costando y te propongo una solución concreta, con precio fijo y fecha de entrega.</p>
+          </li>
+          <li class="step">
+            <h3 class="h3"><span class="step__n" aria-hidden="true">3</span>Solución nítida</h3>
+            <p>La construyo, la pruebo contigo y la dejo funcionando, con una guía simple para que tu equipo la use desde el primer día.</p>
+          </li>
+        </ol>
+        <div class="steps__track" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre mí -->
+  <section class="sec" id="sobre-mi">
+    <div class="wrap about">
+      <div class="about__text">
+        <h2 class="h2">Hola, soy Matías</h2>
+        <p class="lead">Diseño y programo sistemas para negocios pequeños: desde la página donde te encuentran tus clientes hasta la automatización que te ahorra horas cada semana.</p>
+        <p>Estudio un diplomado en Big Data y Machine Learning y lo uso para llevar IA a procesos reales, con los pies en la tierra: primero ordenar, después automatizar.</p>
+        <p>¿Por qué Cénit? Es el punto del cielo justo sobre tu cabeza. Desde ahí, todo se ve con claridad.</p>
+        <dl class="facts">
+          <div><dt>Formación</dt><dd>Diplomado en Big Data y Machine Learning, Universidad Autónoma</dd></div>
+          <div><dt>Forma de trabajo</dt><dd>Un precio fijo por proyecto, acordado antes de empezar</dd></div>
+          <div><dt>Herramientas</dt><dd>
+            <ul class="tools">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></svg>Next.js</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3FCF8E" d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"/></svg>Supabase</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3776AB" d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></svg>Python</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M.38 0a.268.268 0 0 0-.256.332l2.894 11.716a.268.268 0 0 0 .01.04l2.89 11.708a.268.268 0 0 0 .447.128L23.802 7.15a.268.268 0 0 0-.112-.45l-5.784-1.667a.268.268 0 0 0-.123-.035L6.38 1.715a.268.268 0 0 0-.144-.04L.456.01A.268.268 0 0 0 .38 0zm.374.654L5.71 2.08 1.99 5.664zM6.61 2.34l4.864 1.4-3.65 3.515zm-.522.12l1.217 4.926-4.877-1.4zm6.28 1.538l4.878 1.404-3.662 3.53zm-.52.13l1.208 4.9-4.853-1.392zm6.3 1.534l4.947 1.424-3.715 3.574zm-.524.12l1.215 4.926-4.876-1.398zm-15.432.696l4.964 1.424-3.726 3.586zM8.047 8.15l4.877 1.4-3.66 3.527zm-.518.137l1.236 5.017-4.963-1.432zm6.274 1.535l4.965 1.425-3.73 3.586zm-.52.127l1.235 5.012-4.958-1.43zm-9.63 2.438l4.873 1.406-3.656 3.523zm5.854 1.687l4.863 1.403-3.648 3.51zm-.54.04l1.214 4.927-4.875-1.4zm-3.896 4.02l5.037 1.442-3.782 3.638z"/></svg>Three.js</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M24 22.525H0l12-21.05 12 21.05z"/></svg>Vercel</li>
+            </ul>
+          </dd></div>
+        </dl>
+      </div>
+      <div class="about__photo"><img src="img/about-antena.webp" width="1000" height="1250" loading="lazy" decoding="async" alt="Una antena de ALMA apuntando al cielo estrellado del desierto de Atacama"></div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section class="cierre" id="contacto">
+    <img class="cierre__bg" src="img/cierre.webp" width="2400" height="1485" loading="lazy" decoding="async" alt="Telescopio del VLT al atardecer, con el cielo rosado del cinturón de Venus">
+    <div class="wrap">
+      <div class="cierre__panel">
+        <h2 class="h2">Cuéntame qué te quita más tiempo</h2>
+        <p class="lead">Escríbeme con una frase sobre tu negocio. Te respondo con una propuesta concreta y un precio fijo, sin compromiso.</p>
+        <div class="hero__actions">
+          <a class="btn" href="https://wa.me/569XXXXXXXX?text=Hola%20Mat%C3%ADas%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20contarte%20sobre%20mi%20negocio." target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Escríbeme por WhatsApp</a>
+          <a class="btn btn--line" href="mailto:hola@cenit.example?subject=Consulta%20para%20mi%20negocio">Prefiero correo</a>
+        </div>
+        <p class="ig-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#E4405F" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span>¿Llegaste desde Instagram? Respóndeme en ese mismo mensaje directo.</span></p>
+        <ol class="next" aria-label="Qué pasa después">
+          <li>Me cuentas en una frase qué hace tu negocio y qué te quita tiempo.</li>
+          <li>Conversamos y vemos dónde pierdes más tiempo.</li>
+          <li>Recibes una propuesta con precio fijo y fecha de entrega.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot on-dark">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <a class="brand" href="#top" aria-label="Cénit, volver al inicio">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#EEF1F4"/><path d="M6 22h20" stroke="#0B0E13" stroke-width="2" stroke-linecap="round"/><path d="M8.5 22a7.5 7.5 0 0 1 15 0" fill="none" stroke="#0B0E13" stroke-width="2"/><circle cx="16" cy="9" r="2.6" fill="#FFB21E"/></svg>
+          <span>Cénit</span>
+        </a>
+        <p>Sitios web, automatizaciones e IA para pymes en Chile.</p>
+      </div>
+      <nav aria-label="Secciones">
+        <p class="foot__title">Secciones</p>
+        <ul>
+          <li><a href="#trabajos">Trabajos</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#metodo">Cómo trabajo</a></li>
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="foot__title">Contacto</p>
+        <ul>
+          <li><a href="https://wa.me/569XXXXXXXX?text=Hola%20Mat%C3%ADas%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20contarte%20sobre%20mi%20negocio." target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="mailto:hola@cenit.example?subject=Consulta%20para%20mi%20negocio">Correo</a></li>
+          <li><a href="#top">Volver arriba</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__legal">
+      <p>© 2026 Cénit</p>
+      <details class="credits">
+        <summary>Créditos de fotos: ESO, CC BY 4.0 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p>Fotografías del Observatorio Europeo Austral (ESO) por Y. Beletsky (ESO y LCO), G. Hüdepohl, Z. Bardon, B. Tafreshi, S. Brunier, S. Guisard, C. Malin y J. F. Salgado, publicadas bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+      </details>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const d = document, root = d.documentElement;
+  root.classList.add('js');
+
+  /* safe areas: the nav and the footer pad themselves, so root padding a host still adds is cancelled (see the CSS) */
+  const rootPad = () => {
+    const cs = getComputedStyle(root);
+    root.style.setProperty('--root-pt', (parseFloat(cs.paddingTop) || 0) + 'px');
+    root.style.setProperty('--root-pb', (parseFloat(cs.paddingBottom) || 0) + 'px');
+  };
+  rootPad();
+  addEventListener('resize', rootPad);
+  addEventListener('load', rootPad);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const easeOut = t => 1 - Math.pow(1 - t, 4);
+  const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* nav */
+  const nav = d.querySelector('.nav');
+  const onNav = () => nav.classList.toggle('is-scrolled', scrollY > 8);
+  addEventListener('scroll', onNav, { passive: true }); onNav();
+  const btn = d.querySelector('.nav__menu-btn'), menu = d.getElementById('menu');
+  const setMenu = (open, refocus = true) => {
+    btn.setAttribute('aria-expanded', String(open));
+    btn.querySelector('span').textContent = open ? 'Cerrar' : 'Menú';
+    menu.hidden = !open; root.classList.toggle('menu-open', open);
+    if (open) menu.querySelector('a').focus(); else if (refocus) btn.focus({ preventScroll: true });
+  };
+  btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false, false); });
+  d.addEventListener('keydown', e => { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') setMenu(false); });
+  addEventListener('resize', () => { if (innerWidth >= 960 && !menu.hidden) setMenu(false, false); });
+
+  /* in-page links glide; keyboard focus still jumps at once */
+  d.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const id = decodeURIComponent(a.hash.slice(1));
+    const t = id === 'top' ? null : d.getElementById(id);
+    if (id !== 'top' && !t) return;
+    e.preventDefault();
+    const y = t ? t.getBoundingClientRect().top + scrollY - (t.id === 'contenido' ? 0 : nav.offsetHeight + 12) : 0;
+    scrollTo({ top: Math.max(0, y), behavior: motionQuery.matches ? 'auto' : 'smooth' });
+    if (history.pushState) history.pushState(null, '', '#' + id);
+    const f = t ? (t.querySelector('h1, h2') || t) : d.querySelector('h1');
+    if (f) { if (!f.hasAttribute('tabindex')) f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); }
+  });
+
+  if (motionQuery.matches) return;
+
+  /* The page scrolls natively; the two scenes follow a smoothed copy of the scroll
+     position, so wheel steps become one continuous move. Big jumps snap at once. */
+  let ys = scrollY;
+  const TAU = 0.12; // seconds for the scenes to close about two thirds of the gap
+
+  /* hero: the dome opens, then the sky takes the screen */
+  const hero = d.querySelector('.hero');
+  const slot = hero.querySelector('.hero__slot');
+  const ap = hero.querySelector('.aperture');
+  const himg = ap.querySelector('img');
+  let heroOn = innerHeight >= 520;
+  let S = null, open = 0, heroVis = true;
+  const stage = d.createElement('div');
+  stage.className = 'hero__stage';
+  if (heroOn) {
+    hero.insertBefore(stage, hero.firstChild);
+    stage.appendChild(ap);
+    hero.classList.add('is-cinematic');
+  }
+  const htext = hero.querySelector('.hero__text');
+  const focal = () => innerWidth < 760 ? [0.47, 0.56] : [0.5, 0.42];
+  const natural = () => {
+    const w = himg.naturalWidth, h = himg.naturalHeight;
+    if (w && h) return [w, h];
+    return innerWidth < 760 ? [1170, 1759] : [2200, 1997];
+  };
+  const measureHero = () => {
+    const hr = hero.getBoundingClientRect(), sr = slot.getBoundingClientRect();
+    const last = htext.lastElementChild.getBoundingClientRect();
+    const vw = innerWidth, vh = innerHeight;
+    const [iw, ih] = natural();
+    S = { top: hr.top + scrollY, x: sr.left - hr.left, y: sr.top - hr.top, w: sr.width, h: sr.height, iw, ih, vw, vh };
+    S.stacked = vw < 760;
+    S.nav = nav.offsetHeight;
+    if (!S.stacked) {
+      // desktop: the slit runs the full height of the stage, from the nav to the bottom edge
+      S.y = S.nav; S.h = vh - S.nav;
+      // while the copy is on screen the slit opens left only as far as the column line beside it
+      const gap = parseFloat(getComputedStyle(slot.parentElement).columnGap) || 24;
+      S.xClear = Math.min(S.x, htext.getBoundingClientRect().right - hr.left + gap);
+    }
+    S.span = Math.max(1, hero.offsetHeight - vh);
+    // scroll at which the last line of copy has gone under the solid nav
+    const gone = last.bottom - hr.top - S.nav + 4;
+    S.yEnd = S.span * (S.stacked ? 0.72 : 0.86);
+    S.yA = S.stacked ? clamp(S.y - S.nav, 1, S.yEnd) : clamp(gone, S.span * 0.2, S.yEnd - vh * 0.3);
+    S.s1 = Math.max(vw / iw, (vh - S.nav) / ih) * 1.06;
+    himg.style.width = iw * S.s1 + 'px';
+    himg.style.height = ih * S.s1 + 'px';
+  };
+  const drawHero = () => {
+    if (!S) return;
+    const { vw, vh, iw, ih } = S;
+    const y = clamp(ys - S.top, 0, S.span);         // smoothed
+    const yNow = clamp(scrollY - S.top, 0, S.span); // where the copy really is
+    // slit: the dome opens from a thin vertical line to the full window
+    const cw = Math.max(2, S.w * easeOut(open));
+    const x0 = S.x + (S.w - cw) / 2;
+    const r0 = vw - (x0 + cw), b0 = vh - (S.y + S.h);
+    let L, T, R, B, round;
+    if (S.stacked) {
+      // phone: the window's top edge rides with the copy itself; it widens with the glide
+      const a = ease(clamp(y / S.yA, 0, 1));
+      T = Math.max(S.nav, S.y - yNow);
+      L = lerp(x0, 0, a); R = lerp(r0, 0, a); B = lerp(b0, 0, a);
+      round = 1 - a;
+    } else {
+      // desktop: the shutters open right to the edge and left up to the copy's column line,
+      // and sweep across the rest only once the copy is gone, so text never sits on the photo.
+      // The left shutter never runs ahead of the copy's real position, even while gliding back.
+      const yl = Math.min(y, yNow);
+      const a = ease(clamp(y / S.yA, 0, 1)), al = ease(clamp(yl / S.yA, 0, 1));
+      const bl = easeOut(clamp((yl - S.yA) / (S.yEnd - S.yA), 0, 1));
+      const xA = Math.min(x0, S.xClear);
+      T = S.y; B = b0; R = lerp(r0, 0, a);
+      L = bl > 0 ? lerp(xA, 0, bl) : lerp(x0, xA, al);
+      round = 0;
+    }
+    // the window is a real box (overflow hidden), so the photo only exists where it is seen
+    const ww = vw - L - R, wh = vh - T - B;
+    const st = ap.style;
+    st.left = L.toFixed(1) + 'px'; st.top = T.toFixed(1) + 'px';
+    st.width = ww.toFixed(1) + 'px'; st.height = wh.toFixed(1) + 'px';
+    st.borderRadius = (20 * round).toFixed(1) + 'px';
+    // the photo keeps a slow push-in the whole way, never smaller than its window
+    const s0 = Math.max(S.w / iw, S.h / ih) * 1.02;
+    const s = Math.max(lerp(s0, S.s1, ease(clamp(y / S.yEnd, 0, 1))), Math.max(ww / iw, wh / ih) * 1.015);
+    const W = iw * s, H = ih * s;
+    const [fx, fy] = focal();
+    let x = L + ww / 2 - fx * W, yy = T + wh / 2 - fy * H;
+    x = Math.min(L, Math.max(vw - R - W, x));
+    yy = Math.min(T, Math.max(vh - B - H, yy));
+    himg.style.transform = `translate3d(${(x - L).toFixed(1)}px,${(yy - T).toFixed(1)}px,0) scale(${(s / S.s1).toFixed(5)})`;
+  };
+  if (heroOn) {
+    measureHero(); drawHero();
+    const start = () => {
+      measureHero();
+      const t0 = performance.now(), dur = 1250;
+      const tick = now => { open = clamp((now - t0) / dur, 0, 1); drawHero(); if (open < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    };
+    (himg.decode ? himg.decode() : Promise.resolve()).catch(() => {}).then(() => setTimeout(start, 180));
+    // a jump back (Home key, a link, a restored position) redraws the hero for where the page now is
+    new IntersectionObserver(es => { heroVis = es[0].isIntersecting; if (heroVis) drawHero(); }, { rootMargin: '200px 0px' }).observe(hero);
+  }
+
+  /* method: three eyepieces, from the whole sky to one nebula */
+  const M = d.querySelector('.metodo');
+  const view = M.querySelector('.metodo__view');
+  const zs = [...view.querySelectorAll('.zoom')];
+  const ret = view.querySelector('.reticle');
+  const readout = view.querySelector('.readout b');
+  const steps = [...M.querySelectorAll('.step')];
+  const bars = [...M.querySelectorAll('.steps__track b')];
+  const panel = M.querySelector('.metodo__panel');
+  const mstage = M.querySelector('.metodo__stage');
+  M.classList.add('is-cinematic');
+  let V = null, mVis = false, active = 0, shown = '';
+  // each eyepiece is a sharp photo with its pre-blurred twin right above it
+  const L3 = zs.map(z => ({ el: z, soft: z.nextElementSibling, iw: +z.getAttribute('width'), ih: +z.getAttribute('height'), tx: +z.dataset.tx, ty: +z.dataset.ty }));
+  const imgs = L3.flatMap(l => [l.el, l.soft]);
+  imgs.forEach(i => { i.loading = 'eager'; });
+  const measureM = () => {
+    // the stage is the screen under the nav; every point below is in its coordinates
+    const sr = mstage.getBoundingClientRect(), pr = panel.getBoundingClientRect();
+    const vw = sr.width, sh = sr.height, right = pr.right - sr.left;
+    const mobile = vw < 760;
+    // on phones the panel is a bottom sheet: the sky fills, and the reticle aims at, the stage above it
+    const top = pr.top - sr.top;
+    const vh = mobile ? Math.min(sh, top + 24) : sh;
+    const F = mobile ? [vw * 0.5, top * 0.48] : [right + (vw - right) * 0.5, vh * 0.5];
+    V = { top: M.getBoundingClientRect().top + scrollY, span: Math.max(1, M.offsetHeight - sh), vw, vh, sh, F, nav: nav.offsetHeight };
+    L3.forEach(l => {
+      l.bs = Math.max(vw / l.iw, vh / l.ih); l.w0 = l.iw * l.bs; l.h0 = l.ih * l.bs;
+      for (const e of [l.el, l.soft]) { e.style.width = l.w0 + 'px'; e.style.height = l.h0 + 'px'; }
+    });
+  };
+  const cam = (l, s, c) => {
+    const { vw, vh, F } = V;
+    const W = l.w0 * s, H = l.h0 * s;
+    const p0x = (vw - l.w0) / 2 + l.tx * l.w0, p0y = (vh - l.h0) / 2 + l.ty * l.h0;
+    const px = lerp(p0x, F[0], c), py = lerp(p0y, F[1], c);
+    let x = px - l.tx * W, y = py - l.ty * H;
+    x = Math.min(0, Math.max(vw - W, x)); y = Math.min(0, Math.max(vh - H, y));
+    const t = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${s.toFixed(4)})`;
+    l.el.style.transform = t; l.soft.style.transform = t;
+    return [x + l.tx * W, y + l.ty * H];
+  };
+  const setO = (e, v) => { const o = v < .002 ? '0' : v > .998 ? '1' : v.toFixed(3); if (e._o !== o) { e._o = o; e.style.opacity = o; } };
+  // the pair composites like one photo at opacity o that is k out of focus:
+  // twin on top at o*k, sharp photo below at o(1-k)/(1-ok)
+  const show = (l, o, k) => { const ob = o * k; setO(l.soft, ob); setO(l.el, ob > .999 ? 0 : o * (1 - k) / (1 - ob)); };
+  const fmt = m => '×' + (m < 10 ? m.toFixed(1).replace('.', ',') : Math.round(m));
+  const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
+  const drawM = () => {
+    if (!V) return;
+    const p = clamp((ys - V.top + V.nav) / V.span, 0, 1);
+    const t1 = seg(p, 0.02, 0.33), t2 = seg(p, 0.33, 0.66), t3 = seg(p, 0.66, 0.96);
+    // zoom kept within what each photograph can hold sharply
+    const s1 = 1 + 1.6 * ease(t1), s2 = 1 + 1.8 * ease(t2), s3 = 1 + 0.3 * ease(t3);
+    const a = cam(L3[0], s1, 0.15 + 0.85 * ease(t1));
+    const b = cam(L3[1], s2, 0.4 + 0.6 * ease(t2));
+    const c = cam(L3[2], s3, 0.6 + 0.4 * ease(t3));
+    const x12 = seg(p, 0.29, 0.37), x23 = seg(p, 0.62, 0.70);
+    // changing eyepiece: the old view blurs out, the new one arrives soft and comes into focus
+    const k3 = 1 - seg(p, 0.70, 0.84);
+    show(L3[0], 1 - x12, x12);
+    show(L3[1], x12 * (1 - x23), p < 0.5 ? 1 - seg(p, 0.33, 0.39) : x23);
+    show(L3[2], x23, k3);
+    const idx = p < 0.33 ? 0 : p < 0.66 ? 1 : 2;
+    const pos = idx === 0 ? a : idx === 1 ? b : c;
+    const inTrans = (x12 > 0 && x12 < 1) || (x23 > 0 && x23 < 1);
+    ret.style.transform = `translate3d(${pos[0].toFixed(1)}px,${pos[1].toFixed(1)}px,0)`;
+    setO(ret, inTrans ? 0 : .9);
+    ret.classList.toggle('is-locked', (idx === 0 && t1 > .9) || (idx === 1 && t2 > .9) || (idx === 2 && k3 < .03));
+    const txt = fmt(idx === 0 ? s1 : idx === 1 ? 10 * s2 : 100 * s3);
+    if (txt !== shown) { readout.textContent = txt; shown = txt; }
+    if (idx !== active) { steps[active].classList.remove('is-active'); steps[idx].classList.add('is-active'); active = idx; }
+    bars[0].style.transform = `scaleX(${t1.toFixed(3)})`; bars[1].style.transform = `scaleX(${t2.toFixed(3)})`; bars[2].style.transform = `scaleX(${t3.toFixed(3)})`;
+  };
+  // arriving (a jump or a link) shows the right step at rest; only scrolling inside the section crossfades
+  new IntersectionObserver(es => {
+    mVis = es[0].isIntersecting;
+    if (!mVis) return;
+    M.classList.add('is-sync'); drawM(); steps.forEach(s => void getComputedStyle(s).opacity); M.classList.remove('is-sync');
+  }, { rootMargin: '100px 0px' }).observe(M);
+  // decode the eyepiece photos while the section is still a screen and a half away
+  new IntersectionObserver((es, o) => {
+    if (!es.some(e => e.isIntersecting)) return;
+    o.disconnect();
+    imgs.forEach(i => { if (i.decode) i.decode().catch(() => {}); });
+  }, { rootMargin: '150% 0px' }).observe(M);
+
+  let raf = 0, last = 0;
+  const frame = now => {
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+    last = now;
+    const y = scrollY, gap = y - ys;
+    if (Math.abs(gap) < 0.3 || Math.abs(gap) > innerHeight * 1.5) ys = y;
+    else ys += gap * (1 - Math.exp(-dt / TAU));
+    if (heroOn && heroVis) drawHero();
+    if (mVis) drawM();
+    if (ys !== y) raf = requestAnimationFrame(frame); else { raf = 0; last = 0; }
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(frame); }, { passive: true });
+  const remeasure = () => { ys = scrollY; if (heroOn) { measureHero(); drawHero(); } measureM(); drawM(); };
+  let rt = 0;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(remeasure, 120); });
+  // anything that changes the page's height above a scene (fonts, late layout) moves its start
+  let ro = 0;
+  if (window.ResizeObserver) new ResizeObserver(() => { cancelAnimationFrame(ro); ro = requestAnimationFrame(remeasure); }).observe(d.body);
+  himg.addEventListener('load', () => { if (heroOn) { measureHero(); drawHero(); } });
+  measureM(); drawM();
+  d.fonts && d.fonts.ready.then(remeasure);
+})();
+</script>
+</body>
+</html>
