@@ -23,16 +23,16 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0E13'/%3E%3Cpath d='M6 22h20' stroke='%23EEF1F4' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M8.5 22a7.5 7.5 0 0 1 15 0' fill='none' stroke='%23EEF1F4' stroke-width='2'/%3E%3Ccircle cx='16' cy='9' r='2.6' fill='%23FFB21E'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>document.documentElement.classList.add('js','m-enter')</script>
-<link rel="preload" href="fonts/red-hat-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/red-hat-text-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/young-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" imagesrcset="img/hero-laser-1400.webp 1400w, img/hero-laser.webp 2200w" imagesizes="100vw" media="(min-width: 760px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/hero-laser-m.webp" media="(max-width: 759px)" fetchpriority="high">
 <style>
-/* Red Hat Display for titles and figures, Red Hat Text for everything else: one family drawn for screens, from the
-   type Red Hat commissioned for its own brand (SIL Open Font License 1.1), served with the page as variable fonts.
-   Display carries 300 to 900, Text 300 to 700; the page uses 400 to 700. */
-@font-face{font-family:"Red Hat Display";font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/red-hat-display-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:"Red Hat Text";font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/red-hat-text-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* Young Serif for titles, the brand and large figures: a sturdy, warm serif with real ink traps and character, never
+   thin on the night bands (one weight, 400). Schibsted Grotesk for everything else: the grotesk drawn for the Schibsted
+   newspapers, made to be read at length on screens. Both SIL Open Font License 1.1, served with the page. */
+@font-face{font-family:"Young Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/young-serif-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/schibsted-grotesk-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{
   --ground:#FFFFFF; --surface:#F1F1EF; --ink:#101214; --ink-2:#4B4F57; --line:#D9D4C9; --line-2:#E5E1D8;
   --night:#070A12; --night-2:#0E1422; --on-night:#E9EDF2; --on-night-2:#A9B3C1; --line-night:#26303F;
@@ -45,8 +45,8 @@
   --r-s:8px; --r-m:12px; --r-l:20px; --r-xl:28px;
   --sec-pad:clamp(72px,7.6vw,112px);
   --ease:cubic-bezier(.16,1,.3,1);
-  --font:"Red Hat Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --font-display:"Red Hat Display",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-display:"Young Serif",Georgia,"Times New Roman",serif;
 }
 @media (max-width:759px){:root{--nav-h:60px;--nav-b:calc(var(--nav-h) + var(--safe-t));--gap:16px}}
 
@@ -62,7 +62,7 @@ img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration-thickness:1.5px;text-underline-offset:.2em}
 a:hover{text-decoration-color:var(--sodium)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
-h1,h2,h3{margin:0;font-family:var(--font-display);font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+h1,h2,h3{margin:0;font-family:var(--font-display);font-weight:400;letter-spacing:-.01em;text-wrap:balance;font-synthesis:none}
 p{margin:0;text-wrap:pretty}
 li,dd,dt{text-wrap:pretty}
 ul,ol,dl,dd{margin:0;padding:0}
@@ -73,9 +73,9 @@ ul,ol,dl,dd{margin:0;padding:0}
 .skip:focus{transform:none;outline:3px solid var(--ink);outline-offset:3px}
 
 /* type */
-.h1{font-size:clamp(min(2.3rem,9.3vw),.9rem + 3.6vw,4rem);line-height:1.04;font-weight:600;letter-spacing:-.022em}
-.h2{font-size:clamp(2rem,1.25rem + 2.2vw,3.35rem);line-height:1.08;font-weight:600;letter-spacing:-.018em}
-.h3{font-size:clamp(1.25rem,1.1rem + .45vw,1.5rem);line-height:1.2;font-weight:650;letter-spacing:-.012em}
+.h1{font-size:clamp(min(2.1rem,8.2vw),.7rem + 3.3vw,3.6rem);line-height:1.04;font-weight:400;letter-spacing:-.018em}
+.h2{font-size:clamp(2rem,1.25rem + 2.2vw,3.35rem);line-height:1.08;font-weight:400;letter-spacing:-.012em}
+.h3{font-size:clamp(1.25rem,1.1rem + .45vw,1.5rem);line-height:1.2;font-weight:400;letter-spacing:-.005em}
 .lead{font-size:clamp(1.125rem,1.03rem + .42vw,1.375rem);line-height:1.5;font-weight:430;color:var(--ink-2);max-width:36em}
 
 /* buttons */
@@ -98,7 +98,7 @@ ul,ol,dl,dd{margin:0;padding:0}
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--nav-b);padding-top:var(--safe-t);background:var(--ground);border-bottom:1px solid transparent;transition:border-color .3s var(--ease)}
 .nav.is-scrolled{border-bottom-color:var(--line)}
 .nav__in{height:100%;display:flex;align-items:center;gap:28px}
-.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-display);font-size:1.375rem;font-weight:750;letter-spacing:-.02em;min-height:44px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-display);font-size:1.375rem;font-weight:400;letter-spacing:-.01em;min-height:44px}
 .brand svg{width:30px;height:30px;flex:none}
 .nav__links{display:flex;gap:4px;margin-left:auto;list-style:none}
 .nav__links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--r-s);text-decoration:none;font-weight:540;color:var(--ink-2);transition:color .2s,background-color .2s}
@@ -108,7 +108,7 @@ ul,ol,dl,dd{margin:0;padding:0}
 .nav__menu-btn svg{width:18px;height:18px}
 .menu{position:fixed;inset:var(--nav-b) 0 0 0;z-index:49;background:var(--ground);padding:28px var(--gutter) calc(40px + var(--safe-b));display:flex;flex-direction:column;gap:8px;overflow:auto}
 .menu[hidden]{display:none}
-.menu a:not(.btn){display:flex;align-items:center;min-height:60px;border-bottom:1px solid var(--line);font-family:var(--font-display);font-size:1.75rem;font-weight:600;letter-spacing:-.02em;text-decoration:none}
+.menu a:not(.btn){display:flex;align-items:center;min-height:60px;border-bottom:1px solid var(--line);font-family:var(--font-display);font-size:1.75rem;font-weight:400;letter-spacing:-.01em;text-decoration:none}
 .menu .btn{margin-top:20px}
 @media (max-width:959px){
   .nav__links{display:none}
@@ -160,6 +160,7 @@ html.menu-open{overflow:hidden}
   .hero__phone img{border-radius:21px}
 }
 /* cinematic mode: copy scrolls away, the photo window takes the screen */
+.hero.is-cinematic .hero__phone{left:0;top:0;bottom:auto;will-change:transform,opacity}
 .hero.is-cinematic{height:185svh}
 .hero.is-cinematic .hero__copy{position:absolute;inset:0 0 auto 0;height:100svh;min-height:0}
 .hero__stage{position:sticky;top:0;height:100svh;overflow:hidden;z-index:1}
@@ -307,7 +308,7 @@ main > section{position:relative}
 .metodo.is-cinematic .reticle{display:block;position:absolute;left:0;top:0;width:132px;height:132px;margin:-66px 0 0 -66px;color:#fff;opacity:.9;pointer-events:none;will-change:transform}
 .metodo.is-cinematic .reticle.is-locked{color:var(--sodium)}
 .metodo.is-cinematic .readout{display:flex;position:absolute;right:max(var(--gutter),(100% - var(--maxw)) / 2);top:20px;align-items:baseline;gap:10px;padding:10px 14px;border-radius:var(--r-m);background:rgba(7,10,18,.78);color:var(--on-night);font-variant-numeric:tabular-nums;font-weight:600}
-.readout b{font-family:var(--font-display);font-size:1.6rem;font-weight:600;letter-spacing:0;min-width:4.6ch;text-align:right}
+.readout b{font-family:var(--font-display);font-size:1.6rem;font-weight:400;letter-spacing:0;min-width:4.6ch;text-align:right}
 .readout span{color:var(--on-night-2);font-size:.9rem}
 .metodo.is-cinematic .metodo__panel{position:absolute;left:max(var(--gutter),(100% - var(--maxw)) / 2);bottom:clamp(20px,5vh,56px);width:min(540px,calc(100% - 2*var(--gutter)));padding:clamp(22px,2.4vw,32px);border-radius:var(--r-xl);background:var(--night-2);border:1px solid var(--line-night);gap:20px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
 .metodo__head{display:grid;gap:10px}
@@ -356,7 +357,7 @@ main > section{position:relative}
 .ig-note svg{width:20px;height:20px;flex:none;margin-top:1px}
 .next{list-style:none;display:grid;gap:0;counter-reset:n;border-top:1px solid var(--line)}
 .next li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-2);color:var(--ink)}
-.next li::before{content:counter(n);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--surface);font-family:var(--font-display);font-weight:600;font-size:.95rem;font-variant-numeric:tabular-nums}
+.next li::before{content:counter(n);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--surface);font-family:var(--font);font-weight:700;font-size:.95rem;font-variant-numeric:tabular-nums}
 @media (max-width:959px){
   .cierre{align-items:end;padding-block:40vh 16px}
   .cierre__bg{object-position:38% 30%}
@@ -426,7 +427,7 @@ main > section{position:relative}
   <section class="hero" id="inicio" data-enter>
     <div class="wrap hero__copy">
       <div class="hero__text">
-        <p class="eyebrow" data-enter-item style="--i:0">Web, automatizaciones e IA para pymes en Chile</p>
+        <p class="eyebrow" data-enter-item style="--i:0">Web, automatizaciones e IA · Chile</p>
         <h1 class="h1" data-enter-item style="--i:0">Tu negocio agenda, vende y responde mientras tú atiendes</h1>
         <p class="lead" data-enter-item style="--i:1">Reservas que se agendan solas, pedidos que llegan ordenados y mensajes que se responden a tiempo. Con un precio fijo, acordado antes de empezar.</p>
         <div class="hero__actions" data-enter-item style="--i:2">
@@ -776,6 +777,9 @@ main > section{position:relative}
     stage.appendChild(ap);
     hero.classList.add('is-cinematic');
   }
+  // the phone belongs to the photo: it rides on the window and fades as the sky opens, instead of floating over it
+  const hphone = hero.querySelector('.hero__phone');
+  if (heroOn && hphone) stage.appendChild(hphone);
   const htext = hero.querySelector('.hero__text');
   const focal = () => innerWidth < 760 ? [0.47, 0.56] : [0.5, 0.42];
   const natural = () => {
@@ -798,9 +802,12 @@ main > section{position:relative}
       const gap = parseFloat(getComputedStyle(slot.parentElement).columnGap) || 24;
       S.xClear = Math.min(S.x, htext.getBoundingClientRect().right - hr.left + gap);
     }
-    S.span = Math.max(1, hero.offsetHeight - vh);
     // scroll at which the last line of copy has gone under the solid nav
     const gone = last.bottom - hr.top - S.nav + 4;
+    // desktop: give the scene enough scroll that the left shutter only sweeps once the copy is gone
+    hero.style.height = S.stacked ? '' : Math.ceil(Math.max(vh * 1.85, vh + (gone + vh * 0.3) / 0.86 + 24)) + 'px';
+    S.span = Math.max(1, hero.offsetHeight - vh);
+    if (hphone) { S.pw = hphone.offsetWidth; S.ph = hphone.offsetHeight; }
     S.yEnd = S.span * (S.stacked ? 0.72 : 0.86);
     S.yA = S.stacked ? clamp(S.y - S.nav, 1, S.yEnd) : clamp(gone, S.span * 0.2, S.yEnd - vh * 0.3);
     S.s1 = Math.max(vw / iw, (vh - S.nav) / ih) * 1.06;
@@ -850,6 +857,15 @@ main > section{position:relative}
     x = Math.min(L, Math.max(vw - R - W, x));
     yy = Math.min(T, Math.max(vh - B - H, yy));
     himg.style.transform = `translate3d(${(x - L).toFixed(1)}px,${(yy - T).toFixed(1)}px,0) scale(${(s / S.s1).toFixed(5)})`;
+    if (hphone && S.ph) {
+      // pinned to the window's corner, gone before the copy has left
+      const f = clamp(y / (S.stacked ? Math.max(1, S.yA * 0.8) : S.yA * 0.55), 0, 1);
+      const px = L + (S.stacked ? 16 : Math.min(40, Math.max(24, vw * 0.026)));
+      const py = S.stacked ? T + 28 : vh - B - S.ph - Math.min(110, Math.max(40, vh * 0.09));
+      hphone.style.transform = `translate3d(${px.toFixed(1)}px,${(py + 24 * ease(f)).toFixed(1)}px,0)`;
+      hphone.style.opacity = (1 - ease(f)).toFixed(3);
+      hphone.style.visibility = f >= 1 ? 'hidden' : '';
+    }
   };
   if (heroOn) {
     measureHero(); drawHero();
