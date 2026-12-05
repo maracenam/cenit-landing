@@ -7,7 +7,7 @@
 <meta name="description" content="Matías diseña y programa sitios web, tiendas, reservas, automatizaciones e IA aplicada para pymes en Chile. Precio fijo, acordado antes de empezar.">
 <meta name="page-type" content="service">
 <meta name="site-kind" content="other">
-<meta name="theme-color" content="#EEF1F4">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
 <meta property="og:title" content="Cénit · Tu negocio agenda, vende y responde mientras tú atiendes">
@@ -34,9 +34,9 @@
 @font-face{font-family:"Red Hat Display";font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/red-hat-display-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:"Red Hat Text";font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/red-hat-text-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{
-  --ground:#EEF1F4; --surface:#FFFFFF; --ink:#0B0E13; --ink-2:#3B4451; --line:#CBD2DA; --line-2:#DDE2E8;
+  --ground:#FFFFFF; --surface:#F1F1EF; --ink:#101214; --ink-2:#4B4F57; --line:#D9D4C9; --line-2:#E5E1D8;
   --night:#070A12; --night-2:#0E1422; --on-night:#E9EDF2; --on-night-2:#A9B3C1; --line-night:#26303F;
-  --twilight:#0F2A63; --on-twilight:#F2F5FA; --on-twilight-2:#C4D0E8;
+  --twilight:#0A0D14; --on-twilight:#ECEFF3; --on-twilight-2:#A7AFBB;
   --sodium:#FFB21E; --sodium-hover:#FFC046; --sodium-press:#F0A000;
   --focus:var(--ink);
   --gutter:max(clamp(16px,4.2vw,56px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)); --maxw:1280px; --gap:24px;
@@ -55,7 +55,7 @@
    pushed the hero a full status bar below the nav on phones. If a host keeps that padding anyway, the script
    measures it into --root-pt and --root-pb and the hero and footer cancel it. */
 html:root{padding:0!important}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--nav-b) + 12px);scrollbar-color:#8E98A6 var(--ground);scrollbar-width:thin}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--nav-b) + 12px);scrollbar-color:#9A958B var(--ground);scrollbar-width:thin}
 body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font);font-size:clamp(1rem,.97rem + .16vw,1.0938rem);line-height:1.6;font-weight:400;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-kerning:normal}
 ::selection{background:var(--sodium);color:var(--ink)}
 img{display:block;max-width:100%;height:auto}
@@ -73,7 +73,7 @@ ul,ol,dl,dd{margin:0;padding:0}
 .skip:focus{transform:none;outline:3px solid var(--ink);outline-offset:3px}
 
 /* type */
-.h1{font-size:clamp(min(2.3rem,9.3vw),.9rem + 3.9vw,4.25rem);line-height:1.04;font-weight:600;letter-spacing:-.022em}
+.h1{font-size:clamp(min(2.3rem,9.3vw),.9rem + 3.6vw,4rem);line-height:1.04;font-weight:600;letter-spacing:-.022em}
 .h2{font-size:clamp(2rem,1.25rem + 2.2vw,3.35rem);line-height:1.08;font-weight:600;letter-spacing:-.018em}
 .h3{font-size:clamp(1.25rem,1.1rem + .45vw,1.5rem);line-height:1.2;font-weight:650;letter-spacing:-.012em}
 .lead{font-size:clamp(1.125rem,1.03rem + .42vw,1.375rem);line-height:1.5;font-weight:430;color:var(--ink-2);max-width:36em}
@@ -127,32 +127,56 @@ html.menu-open{overflow:hidden}
 /* ======= HERO ======= */
 .hero{position:relative;background:var(--ground);margin-top:calc(-1 * var(--root-pt,0px))}
 .hero__copy{position:relative;z-index:2;min-height:100svh;padding-top:calc(var(--nav-b) + clamp(16px,3vh,36px));padding-bottom:clamp(16px,3vh,32px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
-.hero__text{grid-column:1 / span 7;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,2.6vh,28px);padding-right:clamp(8px,2vw,40px)}
+.hero__text{grid-column:1 / span 6;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,2.6vh,28px);padding-right:0}
 .hero__text .lead{max-width:30em}
 .hero__actions{display:flex;flex-wrap:wrap;gap:12px}
 .fact{display:flex;align-items:center;gap:10px;font-weight:560;color:var(--ink)}
 .fact svg{width:20px;height:20px;flex:none}
-.hero__slot{grid-column:10 / span 3;position:relative;min-height:420px}
+.hero__slot{grid-column:7 / -1;position:relative;min-height:420px;margin-right:calc(-1 * max(var(--gutter),(100vw - var(--maxw)) / 2))}
 .aperture{position:absolute;inset:0;overflow:hidden;border-radius:var(--r-l);background:var(--night)}
 .aperture img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
-@media (min-width:760px){.aperture{border-radius:0}}
+@media (min-width:760px){.aperture{border-radius:28px 0 0 0}}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:.9375rem;font-weight:600;color:var(--ink-2)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sodium);flex:none}
+.link-arrow{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 4px;font-weight:640;font-size:1.0313rem;text-decoration:none;color:var(--ink)}
+.link-arrow svg{width:18px;height:18px;transition:transform .25s var(--ease)}
+.link-arrow:hover svg{transform:translateX(3px)}
+.link-arrow span{background:linear-gradient(currentColor,currentColor) 0 100% / 0 1.5px no-repeat;transition:background-size .3s var(--ease)}
+.link-arrow:hover span{background-size:100% 1.5px}
+.hero__actions{align-items:center;column-gap:24px}
+.live{display:grid;gap:14px;padding-top:clamp(18px,2.6vh,28px);border-top:1px solid var(--line);margin-top:clamp(4px,1vh,12px)}
+.live__label{font-size:.9375rem;font-weight:600;color:var(--ink-2)}
+.live ul{list-style:none;display:flex;flex-wrap:wrap;gap:12px 24px}
+.live a{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;font-weight:620;font-size:.9688rem}
+.live img{width:40px;height:40px;border-radius:10px;object-fit:cover;object-position:50% 0;border:1px solid var(--line);transition:transform .25s var(--ease)}
+.live a:hover img{transform:translateY(-2px)}
+.hero__phone{position:absolute;z-index:3;left:clamp(24px,2.6vw,40px);bottom:clamp(40px,9vh,110px);width:clamp(170px,15vw,232px);padding:7px;border-radius:32px;background:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 30px 60px -24px rgba(16,18,20,.6);pointer-events:none}
+.hero__phone img{width:100%;aspect-ratio:390 / 800;object-fit:cover;object-position:50% 0;border-radius:26px;background:#fff}
+@media (max-width:759px){
+  .live{display:none}
+  .hero__actions .btn{flex:1 1 100%}
+  .hero__actions{row-gap:4px}
+  .hero__phone{left:16px;top:28px;bottom:auto;width:min(36vw,140px);border-radius:26px;padding:6px}
+  .hero__phone img{border-radius:21px}
+}
 /* cinematic mode: copy scrolls away, the photo window takes the screen */
-.hero.is-cinematic{height:240svh}
+.hero.is-cinematic{height:185svh}
 .hero.is-cinematic .hero__copy{position:absolute;inset:0 0 auto 0;height:100svh;min-height:0}
 .hero__stage{position:sticky;top:0;height:100svh;overflow:hidden;z-index:1}
 .hero.is-cinematic .aperture{inset:auto;left:0;top:0;width:0;height:0;background:none}
 .hero.is-cinematic .aperture img{position:absolute;left:0;top:0;width:auto;height:auto;max-width:none;object-fit:fill;transform-origin:0 0;will-change:transform}
 .hero.is-cinematic .hero__slot{min-height:0}
 @media (max-width:759px){
-  .hero.is-cinematic{height:200svh}
+  .hero.is-cinematic{height:165svh}
   .hero__copy{display:flex;flex-direction:column;gap:22px}
   .hero__text{gap:16px;padding-right:0;justify-content:flex-start}
   .hero__actions .btn{flex:1 1 100%}
-  .hero__slot{flex:1 1 auto;min-height:max(240px,30svh)}
+  .hero__slot{flex:1 1 auto;min-height:max(300px,36svh);margin-right:0}
 }
 @media (min-width:760px) and (max-width:1199px){
-  .hero__text{grid-column:1 / span 8}
-  .hero__slot{grid-column:9 / span 4;min-height:380px}
+  .hero__text{grid-column:1 / span 7}
+  .hero__slot{grid-column:8 / -1;min-height:380px}
+  .hero__phone{width:150px}
 }
 
 /* entrance */
@@ -166,6 +190,7 @@ main > section{position:relative}
 .sec{padding-block:var(--sec-pad)}
 .sec--surface{background:var(--surface)}
 .sec__head{display:grid;gap:18px;max-width:46rem;margin-bottom:clamp(40px,5vw,72px)}
+@media (min-width:960px){.sec__head{max-width:none;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--gap);align-items:end}.sec__head .lead{justify-self:end;max-width:28em}}
 
 /* ======= WORK ======= */
 .work__feature{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
@@ -177,12 +202,13 @@ main > section{position:relative}
 .proj__title svg{width:20px;height:20px;flex:none;color:var(--ink-2);transition:transform .25s var(--ease),color .2s}
 .proj__link:hover .proj__title svg{transform:translate(2px,-2px);color:var(--ink)}
 .proj p{color:var(--ink-2);max-width:34em}
-.tag{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:.9063rem;font-weight:580;color:var(--ink-2)}
-.tag b{white-space:nowrap;font-weight:620;color:var(--ink);padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--ground)}
+.tag{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.9375rem;font-weight:600;color:var(--ink)}
+.tag span{padding:5px 12px;border-radius:999px;border:1.5px solid var(--line)}
+.tag b{white-space:nowrap;font-weight:620;color:#fff;padding:6.5px 12px;border-radius:999px;background:var(--ink)}
 
-.phone{position:relative;border-radius:44px;padding:9px;background:#0B0E13;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 34px 60px -32px rgba(11,14,19,.55),0 12px 24px -14px rgba(11,14,19,.35);max-width:300px;margin-inline:auto;width:100%}
+.phone{position:relative;border-radius:44px;padding:9px;background:#0B0E13;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 34px 60px -32px rgba(11,14,19,.55),0 12px 24px -14px rgba(11,14,19,.35);max-width:340px;margin-inline:auto;width:100%}
 .shot{overflow:hidden;background:#fff}
-.phone .shot{border-radius:36px;aspect-ratio:390 / 844}
+.phone .shot{border-radius:36px;aspect-ratio:390 / 680}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .6s var(--ease)}
 .shot picture{display:block;width:100%;height:100%}
 
@@ -215,22 +241,19 @@ main > section{position:relative}
 }
 
 /* ======= SERVICES ======= */
-.specs{display:grid}
-.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);padding-block:clamp(28px,3.4vw,48px);border-bottom:1px solid var(--line)}
-.spec__photo{position:relative;overflow:hidden;border-radius:var(--r-l);aspect-ratio:3 / 2;background:var(--night)}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);counter-reset:spec}
+.spec{counter-increment:spec;display:flex;flex-direction:column;background:var(--surface);border-radius:var(--r-l);overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.spec:hover{transform:translateY(-2px);box-shadow:0 30px 50px -36px rgba(16,18,20,.45)}
+.spec__photo{position:relative;overflow:hidden;aspect-ratio:16 / 10;background:var(--night)}
 .spec__photo img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
 .spec:hover .spec__photo img{transform:scale(1.025)}
-.spec__body{display:flex;flex-direction:column;gap:14px;align-self:center}
+.spec__body{display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2.2vw,30px) clamp(22px,2.2vw,30px) 0}
+.spec__body::before{content:"0" counter(spec);font-size:.9375rem;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .spec__body p{color:var(--ink-2)}
-.spec__list{list-style:none;display:grid;gap:0;align-self:center}
-.spec__list li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line-2);font-weight:480}
-.spec__list li:last-child{border-bottom:0}
-.spec__list li::before{content:"";flex:none;width:14px;height:1.5px;margin-top:.8em;background:var(--ink)}
-@media (max-width:959px){
-  .spec{grid-template-columns:1fr;gap:20px}
-  .spec__photo{aspect-ratio:16 / 10}
-}
-@media (max-width:759px){ .spec__photo{aspect-ratio:2 / 1} .spec{gap:16px} }
+.spec__list{list-style:none;display:grid;gap:10px;margin:20px clamp(22px,2.2vw,30px) clamp(24px,2.4vw,32px);padding-top:20px;border-top:1px solid var(--line-2)}
+.spec__list li{display:flex;gap:12px;align-items:flex-start;font-weight:480;line-height:1.45}
+.spec__list li::before{content:"";flex:none;width:18px;height:18px;margin-top:.12em;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.2l2.6 2.6L14 7.4' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat}
+@media (max-width:1023px){ .specs{grid-template-columns:1fr;max-width:640px} }
 .specs__note{margin-top:28px;color:var(--ink-2)}
 
 /* ======= AUTOMATION BAND ======= */
@@ -275,7 +298,7 @@ main > section{position:relative}
 .steps__track{display:none}
 @media (max-width:959px){ .metodo__view{grid-template-columns:1fr} .steps{grid-template-columns:1fr;gap:32px} }
 
-.metodo.is-cinematic{height:430svh;padding:0}
+.metodo.is-cinematic{height:330svh;padding:0}
 .metodo.is-cinematic .metodo__stage{position:sticky;top:var(--nav-b);height:calc(100svh - var(--nav-b));overflow:hidden}
 .metodo.is-cinematic .metodo__view{position:absolute;inset:0;display:block;width:auto;margin:0}
 .metodo.is-cinematic .zoom{position:absolute;left:0;top:0;width:auto;max-width:none;height:auto;aspect-ratio:auto;border-radius:0;transform-origin:0 0;will-change:transform,opacity;opacity:0}
@@ -286,7 +309,7 @@ main > section{position:relative}
 .metodo.is-cinematic .readout{display:flex;position:absolute;right:max(var(--gutter),(100% - var(--maxw)) / 2);top:20px;align-items:baseline;gap:10px;padding:10px 14px;border-radius:var(--r-m);background:rgba(7,10,18,.78);color:var(--on-night);font-variant-numeric:tabular-nums;font-weight:600}
 .readout b{font-family:var(--font-display);font-size:1.6rem;font-weight:600;letter-spacing:0;min-width:4.6ch;text-align:right}
 .readout span{color:var(--on-night-2);font-size:.9rem}
-.metodo.is-cinematic .metodo__panel{position:absolute;left:max(var(--gutter),(100% - var(--maxw)) / 2);bottom:clamp(20px,5vh,56px);width:min(500px,calc(100% - 2*var(--gutter)));padding:clamp(22px,2.4vw,32px);border-radius:var(--r-xl);background:var(--night-2);border:1px solid var(--line-night);gap:20px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.metodo.is-cinematic .metodo__panel{position:absolute;left:max(var(--gutter),(100% - var(--maxw)) / 2);bottom:clamp(20px,5vh,56px);width:min(540px,calc(100% - 2*var(--gutter)));padding:clamp(22px,2.4vw,32px);border-radius:var(--r-xl);background:var(--night-2);border:1px solid var(--line-night);gap:20px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
 .metodo__head{display:grid;gap:10px}
 .metodo__sub{color:var(--on-night-2);max-width:34em}
 .metodo.is-cinematic .steps{grid-template-columns:1fr;display:grid}
@@ -297,7 +320,7 @@ main > section{position:relative}
 .steps__track i{height:3px;border-radius:2px;background:var(--line-night);overflow:hidden;position:relative}
 .steps__track i b{position:absolute;inset:0;background:var(--on-night);transform-origin:0 50%;transform:scaleX(0)}
 @media (max-width:759px){
-  .metodo.is-cinematic{height:360svh}
+  .metodo.is-cinematic{height:290svh}
   .metodo.is-cinematic .metodo__panel{left:0;right:0;width:auto;bottom:0;padding:20px var(--gutter) calc(20px + var(--safe-b));border-width:1px 0 0;border-radius:var(--r-l) var(--r-l) 0 0;gap:14px}
   .metodo.is-cinematic .readout{top:12px;right:12px;padding:8px 12px}
   .readout b{font-size:1.25rem}
@@ -316,7 +339,7 @@ main > section{position:relative}
 .facts dt{font-weight:600;}
 .facts dd{color:var(--ink-2)}
 .tools{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
-.tools li{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line-2);font-weight:560;font-size:.95rem;}
+.tools li{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 10px;border-radius:999px;background:var(--ground);border:1px solid var(--line-2);font-weight:560;font-size:.95rem;}
 .tools svg{width:18px;height:18px}
 .about__photo{border-radius:var(--r-l);overflow:hidden;aspect-ratio:4 / 5;background:var(--night)}
 .about__photo img{width:100%;height:100%;object-fit:cover;object-position:80% 60%}
@@ -326,14 +349,14 @@ main > section{position:relative}
 .cierre{position:relative;min-height:100svh;display:grid;align-items:center;padding-block:calc(var(--nav-b) + 40px) 64px;overflow:hidden;background:var(--twilight)}
 .cierre__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 55%}
 .cierre .wrap{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
-.cierre__panel{grid-column:7 / span 6;display:grid;gap:22px;padding:clamp(26px,3.2vw,48px);border-radius:var(--r-xl);background:var(--surface);box-shadow:0 40px 80px -40px rgba(7,10,18,.6)}
+.cierre__panel{grid-column:7 / span 6;display:grid;gap:22px;padding:clamp(26px,3.2vw,48px);border-radius:var(--r-xl);background:#fff;box-shadow:0 40px 80px -40px rgba(7,10,18,.6)}
 .cierre__panel p{color:var(--ink-2)}
 .cierre__panel .hero__actions .btn{flex:1 1 auto}
 .ig-note{display:flex;gap:10px;align-items:flex-start;font-size:.9688rem;line-height:1.5}
 .ig-note svg{width:20px;height:20px;flex:none;margin-top:1px}
 .next{list-style:none;display:grid;gap:0;counter-reset:n;border-top:1px solid var(--line)}
 .next li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-2);color:var(--ink)}
-.next li::before{content:counter(n);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ground);font-family:var(--font-display);font-weight:600;font-size:.95rem;font-variant-numeric:tabular-nums}
+.next li::before{content:counter(n);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--surface);font-family:var(--font-display);font-weight:600;font-size:.95rem;font-variant-numeric:tabular-nums}
 @media (max-width:959px){
   .cierre{align-items:end;padding-block:40vh 16px}
   .cierre__bg{object-position:38% 30%}
@@ -403,15 +426,24 @@ main > section{position:relative}
   <section class="hero" id="inicio" data-enter>
     <div class="wrap hero__copy">
       <div class="hero__text">
+        <p class="eyebrow" data-enter-item style="--i:0">Web, automatizaciones e IA para pymes en Chile</p>
         <h1 class="h1" data-enter-item style="--i:0">Tu negocio agenda, vende y responde mientras tú atiendes</h1>
-        <p class="lead" data-enter-item style="--i:1">Sitios web, automatizaciones e IA para pymes en Chile: reservas que se agendan solas, pedidos que llegan ordenados y mensajes que se responden a tiempo.</p>
+        <p class="lead" data-enter-item style="--i:1">Reservas que se agendan solas, pedidos que llegan ordenados y mensajes que se responden a tiempo. Con un precio fijo, acordado antes de empezar.</p>
         <div class="hero__actions" data-enter-item style="--i:2">
           <a class="btn" href="https://wa.me/569XXXXXXXX?text=Hola%20Mat%C3%ADas%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20contarte%20sobre%20mi%20negocio." target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Escríbeme por WhatsApp</a>
-          <a class="btn btn--line" href="#trabajos">Ver trabajos</a>
+          <a class="link-arrow" href="#trabajos"><span>Ver trabajos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <p class="fact" data-enter-item style="--i:3"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0B0E13"/><path d="m5.8 10.3 2.8 2.8 5.6-5.8" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Precio fijo, acordado antes de empezar</p>
+        <div class="live" data-enter-item style="--i:3">
+          <p class="live__label">En línea hoy</p>
+          <ul>
+            <li><a href="https://nodo-domotica.vercel.app" target="_blank" rel="noopener"><img src="img/cap-nodo-domotica-m.webp" width="40" height="40" alt="" loading="lazy" decoding="async">Nodo Domótica</a></li>
+            <li><a href="https://agenda-salud-kappa.vercel.app" target="_blank" rel="noopener"><img src="img/cap-agenda-salud-m.webp" width="40" height="40" alt="" loading="lazy" decoding="async">Agenda Salud</a></li>
+            <li><a href="https://museo-magallanes-3d.vercel.app" target="_blank" rel="noopener"><img src="img/cap-museo-m.webp" width="40" height="40" alt="" loading="lazy" decoding="async">Colección digital 3D</a></li>
+          </ul>
+        </div>
       </div>
       <div class="hero__slot">
+        <div class="hero__phone" aria-hidden="true"><img src="img/cap-agenda-salud-m.webp" width="640" height="1385" alt="" decoding="async"></div>
         <div class="aperture">
           <picture>
             <source media="(max-width: 759px)" srcset="img/hero-laser-m.webp" width="1170" height="1759">
@@ -438,7 +470,7 @@ main > section{position:relative}
             <h3 class="h3 proj__title">Nodo Domótica <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></h3>
           </a>
           <p>Mi emprendimiento de cámaras, alarmas, luces y portones: una casa en 3D muestra cada escena y la cotización llega por WhatsApp.</p>
-          <p class="tag"><b>Proyecto propio</b> Sitio comercial</p>
+          <p class="tag"><b>Proyecto propio</b><span>Sitio comercial</span></p>
         </article>
         <article class="proj">
           <a class="proj__link" href="https://agenda-salud-kappa.vercel.app" target="_blank" rel="noopener">
@@ -446,7 +478,7 @@ main > section{position:relative}
             <h3 class="h3 proj__title">Agenda Salud <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></h3>
           </a>
           <p>Matronas, psicólogas y otros profesionales publican sus horas, y el paciente reserva por comuna y especialidad. Incluye agenda del día y fichas.</p>
-          <p class="tag"><b>MVP</b> Next.js y Supabase</p>
+          <p class="tag"><b>MVP</b><span>Next.js y Supabase</span></p>
         </article>
         <article class="proj">
           <a class="proj__link" href="https://museo-magallanes-3d.vercel.app" target="_blank" rel="noopener">
@@ -454,7 +486,7 @@ main > section{position:relative}
             <h3 class="h3 proj__title">Colección digital 3D <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></h3>
           </a>
           <p>Para el Museo Regional de Magallanes: cada pieza se ve en 3D junto a su ficha oficial, y el equipo del museo la publica desde un panel, sin programar.</p>
-          <p class="tag"><b>Proyecto con cliente</b> En equipo: dirigí y programé</p>
+          <p class="tag"><b>Proyecto con cliente</b><span>En equipo: dirigí y programé</span></p>
         </article>
       </div>
 
@@ -465,7 +497,7 @@ main > section{position:relative}
             <h3 class="h3 proj__title">Tarjeta de sellos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></h3>
           </a>
           <p>Para una cafetería: el cliente junta 10 sellos y el café 11 va por la casa. Se registra con su WhatsApp, sin descargar apps, y el barista marca cada sello desde el panel del local.</p>
-          <p class="tag"><b>Demo</b> Fidelización de clientes</p>
+          <p class="tag"><b>Demo</b><span>Fidelización de clientes</span></p>
         </article>
         <article class="proj">
           <a class="proj__link" href="https://maracenam.github.io/demo-hta.html" target="_blank" rel="noopener">
@@ -473,7 +505,7 @@ main > section{position:relative}
             <h3 class="h3 proj__title">Predictor de hipertensión con IA <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></h3>
           </a>
           <p>Un modelo de machine learning entrenado con la Encuesta Nacional de Salud y validado con 13.700 pacientes reales. Con 8 preguntas estima el riesgo. La misma técnica sirve para anticipar qué clientes podrían faltar.</p>
-          <p class="tag"><b>Proyecto académico</b> Modelo de IA con datos de salud</p>
+          <p class="tag"><b>Proyecto académico</b><span>Modelo de IA con datos de salud</span></p>
         </article>
       </div>
     </div>
@@ -784,7 +816,7 @@ main > section{position:relative}
     const cw = Math.max(2, S.w * easeOut(open));
     const x0 = S.x + (S.w - cw) / 2;
     const r0 = vw - (x0 + cw), b0 = vh - (S.y + S.h);
-    let L, T, R, B, round;
+    let L, T, R, B, round, tl = 0;
     if (S.stacked) {
       // phone: the window's top edge rides with the copy itself; it widens with the glide
       const a = ease(clamp(y / S.yA, 0, 1));
@@ -801,14 +833,14 @@ main > section{position:relative}
       const xA = Math.min(x0, S.xClear);
       T = S.y; B = b0; R = lerp(r0, 0, a);
       L = bl > 0 ? lerp(xA, 0, bl) : lerp(x0, xA, al);
-      round = 0;
+      round = 0; tl = 28 * (1 - bl);
     }
     // the window is a real box (overflow hidden), so the photo only exists where it is seen
     const ww = vw - L - R, wh = vh - T - B;
     const st = ap.style;
     st.left = L.toFixed(1) + 'px'; st.top = T.toFixed(1) + 'px';
     st.width = ww.toFixed(1) + 'px'; st.height = wh.toFixed(1) + 'px';
-    st.borderRadius = (20 * round).toFixed(1) + 'px';
+    st.borderRadius = S.stacked ? (20 * round).toFixed(1) + 'px' : tl.toFixed(1) + 'px 0 0 0';
     // the photo keeps a slow push-in the whole way, never smaller than its window
     const s0 = Math.max(S.w / iw, S.h / ih) * 1.02;
     const s = Math.max(lerp(s0, S.s1, ease(clamp(y / S.yEnd, 0, 1))), Math.max(ww / iw, wh / ih) * 1.015);
