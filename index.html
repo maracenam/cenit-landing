@@ -190,9 +190,6 @@ main > section{position:relative}
 .proj__title svg{width:20px;height:20px;flex:none;color:var(--ink-2);transition:transform .25s var(--ease),color .2s}
 .proj__link:hover .proj__title svg{transform:translate(2px,-2px);color:var(--ink)}
 .proj p{color:var(--ink-2);max-width:34em}
-.proj .tag{max-width:none}
-.tag{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding-top:12px;border-top:1px solid var(--line);font-size:.9375rem;color:var(--ink-2)}
-.tag b{font-weight:660;color:var(--ink)}
 
 .phone{position:relative;border:1px solid var(--line);background:#fff;max-width:340px;margin-inline:auto;width:100%}
 .shot{overflow:hidden;background:#fff}
@@ -206,7 +203,7 @@ main > section{position:relative}
 .browser .shot{aspect-ratio:16 / 10}
 .swipe-hint{display:none}
 /* cards in a row share their rows: titles, texts and tags line up whatever each one wraps to */
-@media (min-width:760px){ .work__feature .proj,.work__more .proj{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:14px;align-content:start} }
+@media (min-width:760px){ .work__feature .proj,.work__more .proj{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:14px;align-content:start} }
 @media (max-width:959px){
   .work__more{grid-template-columns:1fr}
 }
@@ -458,7 +455,6 @@ main > section{position:relative}
             <h3 class="h3 proj__title">Nodo Domótica <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></h3>
           </a>
           <p>Mi emprendimiento de cámaras, alarmas, luces y portones: una casa en 3D muestra cada escena y la cotización llega por WhatsApp.</p>
-          <p class="tag"><b>Proyecto propio</b><span>Sitio comercial</span></p>
         </article>
         <article class="proj">
           <a class="proj__link" href="https://agenda-salud-kappa.vercel.app" target="_blank" rel="noopener">
@@ -466,7 +462,6 @@ main > section{position:relative}
             <h3 class="h3 proj__title">Agenda Salud <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></h3>
           </a>
           <p>Matronas, psicólogas y otros profesionales publican sus horas, y el paciente reserva por comuna y especialidad. Incluye agenda del día y fichas.</p>
-          <p class="tag"><b>MVP</b><span>Next.js y Supabase</span></p>
         </article>
         <article class="proj">
           <a class="proj__link" href="https://museo-magallanes-3d.vercel.app" target="_blank" rel="noopener">
@@ -474,7 +469,6 @@ main > section{position:relative}
             <h3 class="h3 proj__title">Colección digital 3D <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></h3>
           </a>
           <p>Para el Museo Regional de Magallanes: cada pieza se ve en 3D junto a su ficha oficial, y el equipo del museo la publica desde un panel, sin programar.</p>
-          <p class="tag"><b>Proyecto con cliente</b><span>En equipo: dirigí y programé</span></p>
         </article>
       </div>
 
@@ -485,7 +479,6 @@ main > section{position:relative}
             <h3 class="h3 proj__title">Tarjeta de sellos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></h3>
           </a>
           <p>Para una cafetería: el cliente junta 10 sellos y el café 11 va por la casa. Se registra con su WhatsApp, sin descargar apps, y el barista marca cada sello desde el panel del local.</p>
-          <p class="tag"><b>Demo</b><span>Fidelización de clientes</span></p>
         </article>
         <article class="proj">
           <a class="proj__link" href="https://maracenam.github.io/demo-hta.html" target="_blank" rel="noopener">
@@ -493,7 +486,6 @@ main > section{position:relative}
             <h3 class="h3 proj__title">Predictor de hipertensión con IA <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></h3>
           </a>
           <p>Un modelo de machine learning entrenado con la Encuesta Nacional de Salud y validado con 13.700 pacientes reales. Con 8 preguntas estima el riesgo. La misma técnica sirve para anticipar qué clientes podrían faltar.</p>
-          <p class="tag"><b>Proyecto académico</b><span>Modelo de IA con datos de salud</span></p>
         </article>
       </div>
     </div>
